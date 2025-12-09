@@ -1,0 +1,265 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "علی احمدی",
+      "email": "ali.ahmadi@ut.ac.ir",
+      "role": "student",
+      "university": "دانشگاه تهران",
+      "major": "علوم کامپیوتر",
+      "gpa": 18.5,
+      "skills": ["Python", "JavaScript", "React", "Node.js", "SQL", "Machine Learning"],
+      "bio": "دانشجوی سال آخر علاقه‌مند به توسعه نرم‌افزار و یادگیری ماشین. به دنبال فرصت‌هایی برای کار بر روی پروژه‌های واقعی و کسب تجربه عملی.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/media.cnn.com/b20126122cbad7613aa2d08fc8ce12e405847ee5.jpg"
+    },
+    {
+      "id": 2,
+      "name": "زهرا محمدی",
+      "email": "zahra.mohammadi@sharif.edu",
+      "role": "student",
+      "university": "دانشگاه صنعتی شریف",
+      "major": "مهندسی کامپیوتر",
+      "gpa": 19.2,
+      "skills": ["Java", "C++", "Android", "Kotlin", "Firebase", "Docker"],
+      "bio": "دانشجوی پرشور در زمینه توسعه موبایل و سیستم‌های توزیع‌شده. عاشق حل مسائل پیچیده و یادگیری فناوری‌های جدید.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/media.cnn.com/f0a452035d58e066548da2329cc3bbdfcdb7faf0.jpg"
+    },
+    {
+      "id": 3,
+      "name": "رضا رضایی",
+      "email": "reza.rezaei@aut.ac.ir",
+      "role": "student",
+      "university": "دانشگاه صنعتی امیرکبیر",
+      "major": "مهندسی نرم‌افزار",
+      "gpa": 17.8,
+      "skills": ["PHP", "Laravel", "Vue.js", "MySQL", "Git", "Linux"],
+      "bio": "توسعه‌دهنده وب با تجربه در پروژه‌های دانشجویی. به دنبال فرصت‌هایی برای کار با تیم‌های حرفه‌ای و یادگیری بهترین روش‌ها.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/ce-inter.iust.ac.ir/cf91c8428d8680e07811e302fb4b6a156bb2f4d2.jpg"
+    },
+    {
+      "id": 4,
+      "name": "فاطمه کریمی",
+      "email": "fatemeh.karimi@iust.ac.ir",
+      "role": "student",
+      "university": "دانشگاه علم و صنعت ایران",
+      "major": "مهندسی فناوری اطلاعات",
+      "gpa": 18.9,
+      "skills": ["Data Science", "Python", "Pandas", "TensorFlow", "Tableau", "R"],
+      "bio": "دانشجوی داده‌کاوی و یادگیری ماشین. تجربه کار با مجموعه‌داده‌های بزرگ و تحلیل آماری. علاقه‌مند به حل مسائل تجاری با داده.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/cs.pku.edu.cn/576119abc8f27ac579fd49a52af013c008dea6dd.jpg"
+    },
+    {
+      "id": 5,
+      "name": "محمد حسینی",
+      "email": "mohammad.hosseini@sbu.ac.ir",
+      "role": "student",
+      "university": "دانشگاه شهید بهشتی",
+      "major": "مهندسی کامپیوتر",
+      "gpa": 18.3,
+      "skills": ["C#", ".NET", "Angular", "TypeScript", "Azure", "MongoDB"],
+      "bio": "برنامه‌نویس فول‌استک با تمرکز بر تکنولوژی‌های مایکروسافت. تجربه در توسعه برنامه‌های enterprise و علاقه‌مند به معماری نرم‌افزار.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/media.cnn.com/023dcea7bb7a09ef17fb720d8276873b39c1c947.jpg"
+    },
+    {
+      "id": 6,
+      "name": "شرکت نوآوران فناوری",
+      "email": "info@techinnovators.ir",
+      "role": "company",
+      "industry": "نرم‌افزار و فناوری",
+      "size": "50-200 نفر",
+      "description": "شرکت پیشرو در توسعه راهکارهای نرم‌افزاری سفارشی برای کسب‌وکارهای بزرگ. تخصص در حوزه‌های بانکداری، بیمه و تجارت الکترونیک.",
+      "logo": "https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg",
+      "website": "https://techinnovators.ir"
+    },
+    {
+      "id": 7,
+      "name": "استارتاپ داده‌پردازان هوشمند",
+      "email": "hr@smartdata.ir",
+      "role": "company",
+      "industry": "هوش مصنوعی و داده‌کاوی",
+      "size": "10-50 نفر",
+      "description": "استارتاپ نوپا در حوزه یادگیری ماشین و تحلیل داده. محصولات ما شامل سیستم‌های پیش‌بینی فروش و تحلیل رفتار مشتری هستند.",
+      "logo": "https://kimi-web-img.moonshot.cn/img/img.freepik.com/36beb3d70febf2b9df2d0ec76059ca992f38c4d5.jpg",
+      "website": "https://smartdata.ir"
+    },
+    {
+      "id": 8,
+      "name": "گروه نرم‌افزاری پیشرفته",
+      "email": "contact@advancedsw.com",
+      "role": "company",
+      "industry": "توسعه نرم‌افزار",
+      "size": "200-500 نفر",
+      "description": "شرکت باسابقه در توسعه نرم‌افزارهای enterprise. مشتریان ما شامل سازمان‌های بزرگ دولتی و خصوصی در سراسر کشور هستند.",
+      "logo": "https://kimi-web-img.moonshot.cn/img/www.infomazeelite.com/f7cb478dd51558198cc8afce72c3f57b790b3d04.png",
+      "website": "https://advancedsw.com"
+    },
+    {
+      "id": 9,
+      "name": "دکتر محمدی",
+      "email": "dr.mohammadi@ut.ac.ir",
+      "role": "professor",
+      "university": "دانشگاه تهران",
+      "department": "دانشکده مهندسی کامپیوتر",
+      "courses": ["طراحی کامپایلر", "مهندسی نرم‌افزار", "الگوریتم‌های پیشرفته"],
+      "bio": "استاد تمام در زمینه مهندسی نرم‌افزار و سیستم‌های توزیع‌شده. بیش از 15 سال تجربه تدریس و تحقیق در دانشگاه‌های معتبر.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/resources.depaul.edu/7821753b1f3f8b40dd900d93cd9dcec7988f08e7.jpg"
+    },
+    {
+      "id": 10,
+      "name": "دکتر رحیمی",
+      "email": "dr.rahimi@sharif.edu",
+      "role": "professor",
+      "university": "دانشگاه صنعتی شریف",
+      "department": "دانشکده مهندسی کامپیوتر",
+      "courses": ["یادگیری ماشین", "پردازش تصویر", "شبکه‌های عصبی"],
+      "bio": "متخصص در حوزه هوش مصنوعی و یادگیری ماشین. راهنمای بیش از 50 پروژه تحصیلات تکمیلی و نویسنده ده‌ها مقاله معتبر بین‌المللی.",
+      "avatar": "https://kimi-web-img.moonshot.cn/img/onlinedegrees.sandiego.edu/9af73366116f8a3909a3bfddffc631706563f298.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "توسعه سیستم مدیریت آموزش آنلاین",
+      "companyId": 6,
+      "type": "paid",
+      "description": "طراحی و توسعه یک پلتفرم آموزش آنلاین کامل با قابلیت‌های مدیریت دوره‌ها، ویدیوهای آموزشی، تمرین‌ها و سیستم ارزیابی. این پروژه شامل توسعه frontend و backend می‌باشد.",
+      "requirements": ["React", "Node.js", "MongoDB", "Express", "JWT", "Socket.io"],
+      "duration": "3 ماه",
+      "budget": "15-20 میلیون تومان",
+      "deadline": "2025-03-15",
+      "status": "open",
+      "applications": [1, 3]
+    },
+    {
+      "id": 2,
+      "title": "تحلیل داده‌های فروش با یادگیری ماشین",
+      "companyId": 7,
+      "type": "academic",
+      "description": "پروژه تحلیل داده‌های فروش یک سال گذشته شرکت با هدف پیش‌بینی روند فروش آینده. شامل تمیز کردن داده‌ها، تحلیل آماری و ساخت مدل‌های پیش‌بینی.",
+      "requirements": ["Python", "Pandas", "Scikit-learn", "TensorFlow", "Matplotlib", "SQL"],
+      "duration": "2 ماه",
+      "budget": "پروژه دانشگاهی",
+      "deadline": "2025-02-28",
+      "status": "open",
+      "applications": [2, 4]
+    },
+    {
+      "id": 3,
+      "title": "طراحی اپلیکیشن مدیریت وظایف تیمی",
+      "companyId": 8,
+      "type": "resume-only",
+      "description": "توسعه یک اپلیکیشن موبایل برای مدیریت وظایف تیمی با قابلیت‌های assign کردن کارها، پیگیری پیشرفت، و گزارش‌گیری. فرصت عالی برای رزومه‌سازی.",
+      "requirements": ["React Native", "Redux", "Firebase", "TypeScript", "Jest"],
+      "duration": "6 هفته",
+      "budget": "تجربه کاری + رزومه",
+      "deadline": "2025-02-10",
+      "status": "open",
+      "applications": [1, 2, 5]
+    },
+    {
+      "id": 4,
+      "title": "بهینه‌سازی عملکرد دیتابیس شرکت",
+      "companyId": 6,
+      "type": "paid",
+      "description": "بررسی و بهینه‌سازی عملکرد دیتابیس PostgreSQL شرکت که با حجم زیادی از داده‌ها کار می‌کند. شامل آنالیز کوئری‌ها، ایندکس‌گذاری و کانفیگ سرور.",
+      "requirements": ["PostgreSQL", "Query Optimization", "Indexing", "Performance Tuning", "Linux"],
+      "duration": "1 ماه",
+      "budget": "8-12 میلیون تومان",
+      "deadline": "2025-01-30",
+      "status": "in-progress",
+      "studentId": 3,
+      "applications": []
+    },
+    {
+      "id": 5,
+      "title": "ساخت چت‌بات هوشمند برای پشتیبانی مشتریان",
+      "companyId": 7,
+      "type": "academic",
+      "description": "توسعه یک چت‌بات هوشمند با قابلیت پاسخ به سوالات متداول مشتریان. استفاده از NLP برای درک سوالات و پاسخ مناسب. قابلیت یادگیری از تعاملات.",
+      "requirements": ["Python", "NLTK", "TensorFlow", "Flask", "Redis", "Docker"],
+      "duration": "4 ماه",
+      "budget": "پروژه پایان‌نامه",
+      "deadline": "2025-04-15",
+      "status": "open",
+      "applications": [4, 5]
+    },
+    {
+      "id": 6,
+      "title": "طراحی سیستم مانیتورینگ سرورها",
+      "companyId": 8,
+      "type": "paid",
+      "description": "ساخت یک سیستم مانیتورینگ جامع برای سرورهای شرکت شامل وضعیت سلامت، بار سیستم، خطاها و هشدارها. داشبورد مدیریتی با گزارش‌گیری.",
+      "requirements": ["Golang", "InfluxDB", "Grafana", "Docker", "Kubernetes", "Prometheus"],
+      "duration": "2.5 ماه",
+      "budget": "18-25 میلیون تومان",
+      "deadline": "2025-03-30",
+      "status": "open",
+      "applications": [1, 3, 5]
+    }
+  ],
+  "courses": [
+    {
+      "id": 1,
+      "name": "مهندسی نرم‌افزار",
+      "professorId": 9,
+      "students": [1, 2, 3],
+      "semester": "نیمه دوم 1403",
+      "description": "درس مهندسی نرم‌افزار با تمرکز بر روش‌های توسعه نرم‌افزار، مدیریت پروژه و بهترین روش‌های صنعت."
+    },
+    {
+      "id": 2,
+      "name": "یادگیری ماشین",
+      "professorId": 10,
+      "students": [2, 4, 5],
+      "semester": "نیمه دوم 1403",
+      "description": "مقدمه‌ای بر مفاهیم یادگیری ماشین، الگوریتم‌های کلاسیک و کاربردهای عملی در دنیای واقعی."
+    },
+    {
+      "id": 3,
+      "name": "برنامه‌سازی پیشرفته",
+      "professorId": 9,
+      "students": [1, 3, 5],
+      "semester": "نیمه اول 1403",
+      "description": "مباحث پیشرفته برنامه‌سازی شامل الگوهای طراحی، تست نرم‌افزار و بهینه‌سازی کد."
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "projectId": 1,
+      "senderId": 1,
+      "receiverId": 6,
+      "content": "سلام، من علاقه‌مند به پروژه توسعه سیستم آموزش آنلاین هستم. می‌تونم رزومه‌ام رو براتون بفرستم؟",
+      "timestamp": "2024-12-09T10:30:00",
+      "read": true
+    },
+    {
+      "id": 2,
+      "projectId": 1,
+      "senderId": 6,
+      "receiverId": 1,
+      "content": "سلام علی، حتماً رزومه‌ات رو بفرست. همچنین لطفاً نمونه کارهات رو هم ارسال کن. ما این هفته مصاحبه داریم.",
+      "timestamp": "2024-12-09T11:15:00",
+      "read": true
+    },
+    {
+      "id": 3,
+      "projectId": 2,
+      "senderId": 2,
+      "receiverId": 7,
+      "content": "سلام، پروژه تحلیل داده‌ها خیلی جالب به نظر می‌رسه. من تجربه زیادی در این زمینه دارم.",
+      "timestamp": "2024-12-09T14:20:00",
+      "read": false
+    }
+  ],
+  "certificates": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "projectId": 4,
+      "issueDate": "2024-12-01",
+      "score": 8,
+      "verificationCode": "KRD-2024-001"
+    }
+  ]
+}

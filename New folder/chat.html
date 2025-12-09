@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت و پیام‌ها - کاردرس</title>
+    <meta name="description" content="مکالمه با دانشجویان، اساتید و شرکت‌ها. ارسال و دریافت پیام در پلتفرم کاردرس.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .chat-container {
+            height: calc(100vh - 160px);
+            margin-top: 80px;
+        }
+        
+        .chat-sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-left: 1px solid var(--glass-border);
+            overflow-y: auto;
+        }
+        
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            position: relative;
+        }
+        
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e1e5e9;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #e1e5e9;
+            background: white;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-family: inherit;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 15px;
+            max-width: 70%;
+            position: relative;
+            animation: messageSlide 0.3s ease;
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.sent {
+            background: var(--primary-blue);
+            color: white;
+            margin-right: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.received {
+            background: white;
+            color: var(--text-dark);
+            margin-left: auto;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-content {
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+        }
+        
+        .message-status {
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+        }
+        
+        .message.sent .message-status {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .message.received .message-status {
+            color: var(--text-light);
+        }
+        
+        .chat-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e1e5e9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .chat-item:hover {
+            background: rgba(0, 85, 255, 0.05);
+        }
+        
+        .chat-item.active {
+            background: rgba(0, 85, 255, 0.1);
+            border-right: 3px solid var(--primary-blue);
+        }
+        
+        .chat-item.unread::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            right: 0.5rem;
+            width: 8px;
+            height: 8px;
+            background: #dc3545;
+            border-radius: 50%;
+        }
+        
+        .typing-indicator {
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 15px;
+            margin-left: auto;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-light);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .chat-search {
+            padding: 1rem;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .chat-search input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            font-family: inherit;
+        }
+        
+        .chat-search input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+        
+        .send-button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .send-button:hover {
+            background: #0044cc;
+            transform: scale(1.1);
+        }
+        
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .empty-chat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .empty-chat-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .chat-container {
+                grid-template-columns: 1fr;
+                height: calc(100vh - 140px);
+            }
+            
+            .chat-sidebar {
+                border-left: none;
+                border-bottom: 1px solid var(--glass-border);
+                max-height: 200px;
+            }
+            
+            .chat-main {
+                height: calc(100vh - 340px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Chat Container -->
+    <div class="chat-container dashboard-grid" style="grid-template-columns: 350px 1fr; margin: 0 auto; max-width: 1200px;">
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+            <!-- Search -->
+            <div class="chat-search">
+                <input type="text" placeholder="جستجوی مکالمات..." id="chatSearch">
+            </div>
+            
+            <!-- Chat List -->
+            <div id="chatList">
+                <!-- Chat items will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-main">
+            <!-- Chat Header -->
+            <div class="chat-header" id="chatHeader" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img id="currentChatAvatar" src="" alt="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h4 id="currentChatName" style="margin: 0;"></h4>
+                        <p id="currentChatStatus" style="margin: 0; color: var(--text-light); font-size: 0.9rem;"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="empty-chat" id="emptyChat">
+                    <div class="empty-chat-icon">💬</div>
+                    <h3>پیامی انتخاب نشده</h3>
+                    <p>برای شروع مکالمه، یک پیام را از لیست انتخاب کنید</p>
+                </div>
+            </div>
+            
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span style="margin-right: 0.5rem; font-size: 0.9rem; color: var(--text-light);">
+                    در حال تایپ...
+                </span>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="chat-input" id="chatInput" style="display: none;">
+                <input type="text" placeholder="پیام خود را بنویسید..." id="messageInput" maxlength="500">
+                <button class="send-button" id="sendButton" onclick="sendMessage()">
+                    <span style="font-size: 1.2rem;">➤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 2rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let currentChat = null;
+        let messages = {};
+        let chatList = [];
+        let typingTimer = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChatData();
+            setupEventListeners();
+            startMessagePolling();
+        });
+        
+        function loadChatData() {
+            // Load messages from localStorage
+            messages = JSON.parse(localStorage.getItem('chatMessages') || '{}');
+            
+            // Initialize chat list
+            chatList = [
+                {
+                    id: 'company-6',
+                    name: 'شرکت نوآوران فناوری',
+                    type: 'company',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg',
+                    lastMessage: 'سلام، برای پروژه جدیدمون دنبال دانشجو هستیم',
+                    time: '2 ساعت پیش',
+                    unread: true,
+                    online: true
+                },
+                {
+                    id: 'student-2',
+                    name: 'زهرا محمدی',
+                    type: 'student',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/media.cnn.com/f0a452035d58e066548da2329cc3bbdfcdb7faf0.jpg',
+                    lastMessage: 'ممنون از راهنمایی‌هات، واقعاً کمک کرد',
+                    time: '1 روز پیش',
+                    unread: false,
+                    online: false
+                },
+                {
+                    id: 'professor-9',
+                    name: 'دکتر محمدی',
+                    type: 'professor',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/resources.depaul.edu/7821753b1f3f8b40dd900d93cd9dcec7988f08e7.jpg',
+                    lastMessage: 'برای درس شما یک پروژه جالب دارم',
+                    time: '2 روز پیش',
+                    unread: false,
+                    online: true
+                },
+                {
+                    id: 'company-7',
+                    name: 'استارتاپ داده‌پردازان هوشمند',
+                    type: 'company',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/36beb3d70febf2b9df2d0ec76059ca992f38c4d5.jpg',
+                    lastMessage: 'پروژه تحلیل داده‌ها خیلی جالب به نظر می‌رسه',
+                    time: '3 روز پیش',
+                    unread: true,
+                    online: false
+                },
+                {
+                    id: 'student-4',
+                    name: 'فاطمه کریمی',
+                    type: 'student',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/cs.pku.edu.cn/576119abc8f27ac579fd49a52af013c008dea6dd.jpg',
+                    lastMessage: 'می‌خوام برای پروژه ML با شما همکاری کنم',
+                    time: '1 هفته پیش',
+                    unread: false,
+                    online: true
+                }
+            ];
+            
+            // Initialize sample messages if not exists
+            if (Object.keys(messages).length === 0) {
+                initializeSampleMessages();
+            }
+            
+            renderChatList();
+        }
+        
+        function initializeSampleMessages() {
+            messages = {
+                'company-6': [
+                    {
+                        id: 'msg-1',
+                        sender: 'company-6',
+                        content: 'سلام، برای پروژه جدیدمون دنبال دانشجو هستیم',
+                        time: '2024-12-09T10:30:00',
+                        status: 'delivered'
+                    },
+                    {
+                        id: 'msg-2',
+                        sender: 'user',
+                        content: 'سلام، ممنون از تماس‌تون. می‌تونید جزئیات پروژه رو بفرستید؟',
+                        time: '2024-12-09T10:35:00',
+                        status: 'sent'
+                    },
+                    {
+                        id: 'msg-3',
+                        sender: 'company-6',
+                        content: 'حتماً، پروژه مربوط به توسعه یک سیستم آموزش آنلاینه. رزومه‌تون رو می‌تونید بفرستید؟',
+                        time: '2024-12-09T11:00:00',
+                        status: 'delivered'
+                    }
+                ],
+                'student-2': [
+                    {
+                        id: 'msg-4',
+                        sender: 'student-2',
+                        content: 'ممنون از راهنمایی‌هات، واقعاً کمک کرد',
+                        time: '2024-12-08T14:20:00',
+                        status: 'delivered'
+                    },
+                    {
+                        id: 'msg-5',
+                        sender: 'user',
+                        content: 'خواهش می‌کنم، موفق باشید!',
+                        time: '2024-12-08T14:25:00',
+                        status: 'sent'
+                    }
+                ],
+                'professor-9': [
+                    {
+                        id: 'msg-6',
+                        sender: 'professor-9',
+                        content: 'برای درس شما یک پروژه جالب دارم',
+                        time: '2024-12-07T09:15:00',
+                        status: 'delivered'
+                    }
+                ]
+            };
+            
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+        }
+        
+        function renderChatList() {
+            const chatListContainer = document.getElementById('chatList');
+            const searchTerm = document.getElementById('chatSearch').value.toLowerCase();
+            
+            const filteredChats = chatList.filter(chat => 
+                chat.name.toLowerCase().includes(searchTerm)
+            );
+            
+            chatListContainer.innerHTML = filteredChats.map(chat => `
+                <div class="chat-item ${chat.unread ? 'unread' : ''} ${currentChat === chat.id ? 'active' : ''}" 
+                     onclick="selectChat('${chat.id}')">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="position: relative;">
+                            <img src="${chat.avatar}" alt="${chat.name}" 
+                                 style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                            ${chat.online ? '<div style="position: absolute; bottom: 0; left: 0; width: 12px; height: 12px; background: #28a745; border-radius: 50%; border: 2px solid white;"></div>' : ''}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                                <h4 style="margin: 0; font-size: 1rem;">${chat.name}</h4>
+                                <span style="font-size: 0.8rem; color: var(--text-light);">${chat.time}</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.9rem; color: var(--text-light); 
+                                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                ${chat.lastMessage}
+                            </p>
+                        </div>
+                        <div style="text-align: center;">
+                            <span class="badge ${chat.type === 'company' ? 'badge-warning' : chat.type === 'professor' ? 'badge-info' : 'badge-success'}" 
+                                  style="font-size: 0.7rem;">
+                                ${chat.type === 'company' ? 'شرکت' : chat.type === 'professor' ? 'استاد' : 'دانشجو'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function selectChat(chatId) {
+            if (currentChat === chatId) return;
+            
+            currentChat = chatId;
+            
+            // Update UI
+            document.getElementById('emptyChat').style.display = 'none';
+            document.getElementById('chatHeader').style.display = 'block';
+            document.getElementById('chatInput').style.display = 'flex';
+            
+            // Update current chat info
+            const chat = chatList.find(c => c.id === chatId);
+            if (chat) {
+                document.getElementById('currentChatAvatar').src = chat.avatar;
+                document.getElementById('currentChatName').textContent = chat.name;
+                document.getElementById('currentChatStatus').textContent = chat.online ? 'آنلاین' : 'آفلاین';
+            }
+            
+            // Mark as read
+            chat.unread = false;
+            renderChatList();
+            
+            // Load messages
+            loadMessages(chatId);
+            
+            // Clear input
+            document.getElementById('messageInput').value = '';
+            
+            // Focus input
+            document.getElementById('messageInput').focus();
+        }
+        
+        function loadMessages(chatId) {
+            const chatMessages = messages[chatId] || [];
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            messagesContainer.innerHTML = chatMessages.map(message => `
+                <div class="message ${message.sender === 'user' ? 'sent' : 'received'}" data-message-id="${message.id}">
+                    <div class="message-content">${message.content}</div>
+                    <div class="message-time">${formatTime(message.time)}</div>
+                    ${message.sender === 'user' ? `<div class="message-status">${getStatusText(message.status)}</div>` : ''}
+                </div>
+            `).join('');
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+            
+            if (!content || !currentChat) return;
+            
+            // Create message
+            const message = {
+                id: 'msg-' + Date.now(),
+                sender: 'user',
+                content: content,
+                time: new Date().toISOString(),
+                status: 'sending'
+            };
+            
+            // Add to messages
+            if (!messages[currentChat]) {
+                messages[currentChat] = [];
+            }
+            messages[currentChat].push(message);
+            
+            // Update UI
+            input.value = '';
+            loadMessages(currentChat);
+            
+            // Save to localStorage
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            
+            // Simulate sending
+            setTimeout(() => {
+                message.status = 'sent';
+                loadMessages(currentChat);
+                localStorage.setItem('chatMessages', JSON.stringify(messages));
+            }, 1000);
+            
+            // Simulate typing indicator from other side
+            setTimeout(() => {
+                showTypingIndicator();
+            }, 1500);
+            
+            // Simulate response
+            setTimeout(() => {
+                hideTypingIndicator();
+                simulateResponse();
+            }, 3000);
+        }
+        
+        function simulateResponse() {
+            const responses = [
+                'ممنون از پیام‌تون، حتماً بررسی می‌کنم',
+                'بله، موافقم. می‌تونیم جلسه بذاریم',
+                'خیلی خوبه، ادامه بدید',
+                'فکر می‌کنم این روش بهتر باشه',
+                'ممنون، اطلاعات مفیدی بود'
+            ];
+            
+            const response = {
+                id: 'msg-' + Date.now(),
+                sender: currentChat,
+                content: responses[Math.floor(Math.random() * responses.length)],
+                time: new Date().toISOString(),
+                status: 'delivered'
+            };
+            
+            messages[currentChat].push(response);
+            loadMessages(currentChat);
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            
+            // Update last message in chat list
+            const chat = chatList.find(c => c.id === currentChat);
+            if (chat) {
+                chat.lastMessage = response.content;
+                chat.time = 'همین حالا';
+                renderChatList();
+            }
+        }
+        
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            
+            // Scroll to bottom
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+        
+        function formatTime(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'همین حالا';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)} دقیقه پیش`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)} ساعت پیش`;
+            if (diff < 2592000000) return `${Math.floor(diff / 86400000)} روز پیش`;
+            
+            return date.toLocaleDateString('fa-IR');
+        }
+        
+        function getStatusText(status) {
+            switch(status) {
+                case 'sent': return '✓ ارسال شد';
+                case 'delivered': return '✓✓ تحویل داده شد';
+                case 'read': return '✓✓ خوانده شد';
+                case 'sending': return 'در حال ارسال...';
+                default: return '';
+            }
+        }
+        
+        function setupEventListeners() {
+            // Message input
+            document.getElementById('messageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Search
+            document.getElementById('chatSearch').addEventListener('input', function() {
+                renderChatList();
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+                const navLinks = document.getElementById('navLinks');
+                navLinks.classList.toggle('active');
+            });
+        }
+        
+        function startMessagePolling() {
+            // Simulate receiving new messages every 30 seconds
+            setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance
+                    simulateNewMessage();
+                }
+            }, 30000);
+        }
+        
+        function simulateNewMessage() {
+            const availableChats = chatList.filter(chat => chat.id !== currentChat);
+            if (availableChats.length === 0) return;
+            
+            const randomChat = availableChats[Math.floor(Math.random() * availableChats.length)];
+            const newMessage = {
+                id: 'msg-' + Date.now(),
+                sender: randomChat.id,
+                content: 'پیام جدید دریافت شد',
+                time: new Date().toISOString(),
+                status: 'delivered'
+            };
+            
+            if (!messages[randomChat.id]) {
+                messages[randomChat.id] = [];
+            }
+            messages[randomChat.id].push(newMessage);
+            
+            // Update chat list
+            randomChat.lastMessage = newMessage.content;
+            randomChat.time = 'همین حالا';
+            randomChat.unread = true;
+            
+            renderChatList();
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('chatMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'chatMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+        
+        // Initialize with first chat
+        if (chatList.length > 0) {
+            setTimeout(() => {
+                selectChat(chatList[0].id);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

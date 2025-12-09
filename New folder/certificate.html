@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گواهینامه دیجیتال - کاردرس</title>
+    <meta name="description" content="دریافت گواهینامه دیجیتال برای پروژه‌های تکمیل‌شده با QR کد قابل تأیید.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .certificate-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-top: 80px;
+        }
+        
+        .certificate {
+            background: white;
+            border: 15px solid #d4af37;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            animation: certificateAppear 1s ease forwards;
+        }
+        
+        @keyframes certificateAppear {
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            left: -20px;
+            bottom: -20px;
+            background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+            border-radius: 25px;
+            z-index: -1;
+            animation: certificateShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes certificateShine {
+            0%, 100% {
+                background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+            }
+            50% {
+                background: linear-gradient(45deg, #ffd700, #d4af37, #ffd700);
+            }
+        }
+        
+        .certificate-header {
+            margin-bottom: 2rem;
+        }
+        
+        .certificate-title {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .certificate-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        
+        .certificate-content {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .certificate-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .certificate-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 85, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 85, 255, 0.1);
+        }
+        
+        .detail-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #d4af37;
+        }
+        
+        .certificate-signature {
+            text-align: center;
+        }
+        
+        .signature-line {
+            width: 150px;
+            height: 2px;
+            background: #d4af37;
+            margin: 0.5rem auto;
+        }
+        
+        .qr-section {
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem auto;
+            padding: 10px;
+            background: white;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+        }
+        
+        .qr-instructions {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .certificate-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .certificate-number {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .issue-date {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .student-info {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .student-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .student-details {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .project-info {
+            background: rgba(255, 107, 0, 0.1);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+        }
+        
+        .project-description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .skills-section {
+            margin: 2rem 0;
+        }
+        
+        .skills-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary-blue), #0066ff);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .verification-section {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .verification-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+        
+        .verification-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .share-section {
+            background: rgba(111, 66, 193, 0.1);
+            border: 1px solid rgba(111, 66, 193, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .share-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #6f42c1;
+            margin-bottom: 1rem;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .share-link {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+            margin: 1rem 0;
+            word-break: break-all;
+        }
+        
+        @media print {
+            .certificate-actions,
+            .share-section,
+            .navbar {
+                display: none !important;
+            }
+            
+            .certificate-container {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+            
+            .certificate {
+                border: 10px solid #d4af37;
+                box-shadow: none;
+                transform: none;
+            }
+            
+            .certificate::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .certificate {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .certificate-title {
+                font-size: 2rem;
+            }
+            
+            .certificate-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .certificate-footer {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .certificate-actions {
+                flex-direction: column;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Certificate Container -->
+    <div class="certificate-container">
+        <div class="certificate" id="certificate">
+            <div class="certificate-number" id="certificateNumber">
+                شماره: KRD-2024-001
+            </div>
+            <div class="issue-date" id="issueDate">
+                تاریخ صدور: 1 آذر 1403
+            </div>
+            
+            <div class="certificate-header">
+                <h1 class="certificate-title">گواهینامه تکمیل پروژه</h1>
+                <p class="certificate-subtitle">
+                    این گواهینامه تأیید می‌کند که
+                </p>
+            </div>
+            
+            <div class="student-info" id="studentInfo">
+                <div class="student-name" id="studentName">علی احمدی</div>
+                <div class="student-details" id="studentDetails">
+                    دانشجوی رشته علوم کامپیوتر در دانشگاه تهران
+                </div>
+            </div>
+            
+            <div class="certificate-content">
+                <div class="certificate-text">
+                    این گواهینامه به منظور تأیید موفقیت‌آمیز تکمیل پروژه 
+                    <strong id="projectName">"توسعه سیستم مدیریت آموزش آنلاین"</strong>
+                    که در تاریخ 
+                    <strong id="completionDate">1 آذر 1403</strong>
+                    به پایان رسیده است، صادر می‌گردد.
+                </div>
+                
+                <div class="project-info" id="projectInfo">
+                    <div class="project-title" id="projectTitle">
+                        توسعه سیستم مدیریت آموزش آنلاین
+                    </div>
+                    <div class="project-description" id="projectDescription">
+                        این پروژه شامل طراحی و توسعه یک پلتفرم آموزش آنلاین کامل با قابلیت‌های مدیریت دوره‌ها، 
+                        ویدیوهای آموزشی، تمرین‌ها و سیستم ارزیابی می‌باشد.
+                    </div>
+                </div>
+                
+                <div class="certificate-details" id="certificateDetails">
+                    <div class="detail-item">
+                        <div class="detail-label">مدت زمان پروژه</div>
+                        <div class="detail-value" id="projectDuration">3 ماه</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">امتیاز دریافتی</div>
+                        <div class="detail-value" id="projectScore">8.5 از 10</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">شرکت کارفرما</div>
+                        <div class="detail-value" id="companyName">شرکت نوآوران فناوری</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">تاریخ شروع</div>
+                        <div class="detail-value" id="startDate">1 شهریور 1403</div>
+                    </div>
+                </div>
+                
+                <div class="skills-section">
+                    <div class="skills-title">مهارت‌های کسب‌شده</div>
+                    <div class="skills-list" id="skillsList">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">JWT</span>
+                        <span class="skill-tag">Socket.io</span>
+                    </div>
+                </div>
+                
+                <div class="verification-section">
+                    <div class="verification-title">✅ تأییدیه</div>
+                    <div class="verification-text">
+                        این گواهینامه توسط پلتفرم کاردرس صادر شده و با استفاده از QR کد زیر قابل تأیید و بررسی می‌باشد. 
+                        این پروژه تحت نظارت استاد راهنما و با همکاری شرکت کارفرما به‌طور کامل اجرا شده است.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="certificate-footer">
+                <div class="certificate-signature">
+                    <div style="font-weight: bold;">امضاء نماینده شرکت</div>
+                    <div class="signature-line"></div>
+                    <div style="font-size: 0.9rem; color: var(--text-light);">
+                        مدیر توسعه محصول
+                    </div>
+                </div>
+                
+                <div class="qr-section">
+                    <div class="qr-code" id="qrCode">
+                        <!-- QR Code will be generated here -->
+                    </div>
+                    <div class="qr-instructions">
+                        برای تأیید گواهینامه، QR کد را اسکن کنید
+                    </div>
+                </div>
+                
+                <div class="certificate-signature">
+                    <div style="font-weight: bold;">امضاء استاد راهنما</div>
+                    <div class="signature-line"></div>
+                    <div style="font-size: 0.9rem; color: var(--text-light);">
+                        دکتر محمدی
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="certificate-actions">
+            <button class="btn btn-primary" onclick="downloadCertificate()">
+                📥 دانلود PDF
+            </button>
+            <button class="btn btn-outline" onclick="printCertificate()">
+                🖨 چاپ گواهینامه
+            </button>
+            <button class="btn btn-outline" onclick="shareCertificate()">
+                🔗 اشتراک‌گذاری
+            </button>
+        </div>
+        
+        <div class="share-section">
+            <div class="share-title">اشتراک‌گذاری گواهینامه</div>
+            <div class="share-link" id="shareLink">
+                https://kardars.ir/certificate/KRD-2024-001
+            </div>
+            <div class="share-buttons">
+                <button class="btn btn-outline" onclick="copyLink()">
+                    📋 کپی لینک
+                </button>
+                <button class="btn btn-outline" onclick="shareOnLinkedIn()">
+                    💼 LinkedIn
+                </button>
+                <button class="btn btn-outline" onclick="shareOnTwitter()">
+                    🐦 Twitter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 2rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Certificate data
+        const certificateData = {
+            number: 'KRD-2024-001',
+            issueDate: '1 آذر 1403',
+            student: {
+                name: 'علی احمدی',
+                university: 'دانشگاه تهران',
+                major: 'علوم کامپیوتر'
+            },
+            project: {
+                title: 'توسعه سیستم مدیریت آموزش آنلاین',
+                description: 'این پروژه شامل طراحی و توسعه یک پلتفرم آموزش آنلاین کامل با قابلیت‌های مدیریت دوره‌ها، ویدیوهای آموزشی، تمرین‌ها و سیستم ارزیابی می‌باشد.',
+                duration: '3 ماه',
+                startDate: '1 شهریور 1403',
+                completionDate: '1 آذر 1403',
+                company: 'شرکت نوآوران فناوری',
+                score: '8.5 از 10'
+            },
+            skills: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'Socket.io'],
+            shareLink: 'https://kardars.ir/certificate/KRD-2024-001'
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCertificateData();
+            generateQRCode();
+            setupAnimations();
+        });
+        
+        function loadCertificateData() {
+            // Update certificate content with data
+            document.getElementById('certificateNumber').textContent = `شماره: ${certificateData.number}`;
+            document.getElementById('issueDate').textContent = `تاریخ صدور: ${certificateData.issueDate}`;
+            document.getElementById('studentName').textContent = certificateData.student.name;
+            document.getElementById('studentDetails').textContent = 
+                `دانشجوی رشته ${certificateData.student.major} در ${certificateData.student.university}`;
+            document.getElementById('projectName').textContent = `"${certificateData.project.title}"`;
+            document.getElementById('completionDate').textContent = certificateData.project.completionDate;
+            document.getElementById('projectTitle').textContent = certificateData.project.title;
+            document.getElementById('projectDescription').textContent = certificateData.project.description;
+            document.getElementById('projectDuration').textContent = certificateData.project.duration;
+            document.getElementById('projectScore').textContent = certificateData.project.score;
+            document.getElementById('companyName').textContent = certificateData.project.company;
+            document.getElementById('startDate').textContent = certificateData.project.startDate;
+            
+            // Update skills list
+            const skillsList = document.getElementById('skillsList');
+            skillsList.innerHTML = certificateData.skills.map(skill => 
+                `<span class="skill-tag">${skill}</span>`
+            ).join('');
+            
+            // Update share link
+            document.getElementById('shareLink').textContent = certificateData.shareLink;
+        }
+        
+        function generateQRCode() {
+            const qrCodeContainer = document.getElementById('qrCode');
+            
+            QRCode.toCanvas(qrCodeContainer, certificateData.shareLink, {
+                width: 100,
+                margin: 1,
+                color: {
+                    dark: '#1A1A1A',
+                    light: '#FFFFFF'
+                }
+            }, function (error) {
+                if (error) {
+                    console.error('Error generating QR code:', error);
+                    qrCodeContainer.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #dc3545;">خطا در تولید QR کد</div>';
+                }
+            });
+        }
+        
+        function setupAnimations() {
+            // Animate certificate appearance
+            anime({
+                targets: '.certificate',
+                scale: [0.9, 1],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate skills
+            anime({
+                targets: '.skill-tag',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate detail items
+            anime({
+                targets: '.detail-item',
+                scale: [0.8, 1],
+                opacity: [0, 1],
+                delay: anime.stagger(200),
+                duration: 800,
+                easing: 'easeOutQuart'
+            });
+        }
+        
+        function downloadCertificate() {
+            showMessage('در حال آماده‌سازی فایل PDF...', 'info');
+            
+            // Simulate PDF generation
+            setTimeout(() => {
+                // Create a blob with certificate data
+                const certificateContent = `
+گواهینامه تکمیل پروژه
+
+این گواهینامه تأیید می‌کند که:
+${certificateData.student.name}
+دانشجوی رشته ${certificateData.student.major} در ${certificateData.student.university}
+
+پروژه "${certificateData.project.title}" را در تاریخ ${certificateData.project.completionDate} به‌طور موفقیت‌آمیز به پایان رسانده است.
+
+جزئیات پروژه:
+- مدت زمان: ${certificateData.project.duration}
+- امتیاز: ${certificateData.project.score}
+- شرکت کارفرما: ${certificateData.project.company}
+- مهارت‌های کسب‌شده: ${certificateData.skills.join(', ')}
+
+شماره گواهینامه: ${certificateData.number}
+تاریخ صدور: ${certificateData.issueDate}
+
+لینک تأیید: ${certificateData.shareLink}
+                `;
+                
+                const blob = new Blob([certificateContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `گواهینامه-${certificateData.student.name}-${certificateData.number}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                URL.revokeObjectURL(url);
+                
+                showMessage('فایل با موفقیت دانلود شد', 'success');
+            }, 2000);
+        }
+        
+        function printCertificate() {
+            showMessage('در حال آماده‌سازی برای چاپ...', 'info');
+            
+            setTimeout(() => {
+                window.print();
+                showMessage('گواهینامه آماده چاپ است', 'success');
+            }, 1000);
+        }
+        
+        function shareCertificate() {
+            const shareSection = document.querySelector('.share-section');
+            shareSection.style.display = shareSection.style.display === 'none' ? 'block' : 'none';
+            
+            if (shareSection.style.display !== 'none') {
+                anime({
+                    targets: '.share-section',
+                    opacity: [0, 1],
+                    translateY: [20, 0],
+                    duration: 500,
+                    easing: 'easeOutQuart'
+                });
+            }
+        }
+        
+        function copyLink() {
+            const shareLink = certificateData.shareLink;
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareLink).then(() => {
+                    showMessage('لینک در کلیپبورد کپی شد', 'success');
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(shareLink);
+                });
+            } else {
+                fallbackCopyTextToClipboard(shareLink);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.position = 'fixed';
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showMessage('لینک در کلیپبورد کپی شد', 'success');
+            } catch (err) {
+                showMessage('خطا در کپی کردن لینک', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function shareOnLinkedIn() {
+            const text = `با افتخار گواهینامه تکمیل پروژه "${certificateData.project.title}" را از پلتفرم کاردرس دریافت کردم. این تجربه فرصت ارزشمندی برای توسعه مهارت‌های حرفه‌ای من بود.`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(certificateData.shareLink)}&text=${encodeURIComponent(text)}`;
+            
+            window.open(url, '_blank');
+        }
+        
+        function shareOnTwitter() {
+            const text = `🎉 گواهینامه تکمیل پروژه "${certificateData.project.title}" را دریافت کردم! #کاردرس #پروژه_دانشجویی #کارآموزی`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(certificateData.shareLink)}`;
+            
+            window.open(url, '_blank');
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('certificateMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'certificateMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+        
+        // Initialize QR code generation
+        setTimeout(() => {
+            generateQRCode();
+        }, 1000);
+    </script>
+</body>
+</html>

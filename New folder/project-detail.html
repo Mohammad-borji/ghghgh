@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات پروژه - کاردرس</title>
+    <meta name="description" content="مشاهده جزئیات کامل پروژه شامل شرح، نیازمندی‌ها، مهارت‌ها و امکان ارسال پیشنهاد.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Project Hero -->
+    <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 6rem 0 4rem 0; margin-top: 80px;">
+        <div class="container text-center" style="color: white;">
+            <h1 id="projectTitle" style="font-size: 3rem; margin-bottom: 1rem;">
+                توسعه سیستم مدیریت آموزش آنلاین
+            </h1>
+            <p id="projectCompany" style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 2rem;">
+                شرکت نوآوران فناوری
+            </p>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <div class="glass-dark" style="padding: 1rem 2rem; border-radius: 15px;">
+                    <div style="font-size: 1.5rem; font-weight: bold;" id="projectType">پولی</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">نوع پروژه</div>
+                </div>
+                <div class="glass-dark" style="padding: 1rem 2rem; border-radius: 15px;">
+                    <div style="font-size: 1.5rem; font-weight: bold;" id="projectDuration">3 ماه</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">مدت زمان</div>
+                </div>
+                <div class="glass-dark" style="padding: 1rem 2rem; border-radius: 15px;">
+                    <div style="font-size: 1.5rem; font-weight: bold;" id="projectBudget">15-20 میلیون تومان</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">بودجه</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 4rem 0;">
+        <div class="dashboard-grid">
+            <!-- Project Details -->
+            <div class="card glass" style="grid-column: span 2;">
+                <div class="card-header">
+                    <h3 class="card-title">📝 جزئیات پروژه</h3>
+                    <p class="card-subtitle">اطلاعات کامل و شرح پروژه</p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">شرح پروژه</h4>
+                    <p id="projectDescription" style="line-height: 1.8; font-size: 1.1rem;">
+                        این پروژه شامل طراحی و توسعه یک پلتفرم آموزش آنلاین کامل است که به دانشگاه‌ها و مؤسسات آموزشی امکان می‌دهد دوره‌های خود را به صورت آنلاین ارائه دهند. سیستم باید شامل مدیریت کاربران، دوره‌ها، ویدیوهای آموزشی، تمرین‌ها، آزمون‌ها و گزارش‌گیری باشد.
+                        <br><br>
+                        از ویژگی‌های کلیدی این سیستم می‌توان به پخش زنده کلاس‌ها، چت تعاملی، سیستم اعلان‌ها، گواهینامه‌های دیجیتال و یکپارچگی با سیستم‌های پرداخت اشاره کرد.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">اهداف پروژه</h4>
+                    <ul style="line-height: 1.8;">
+                        <li>ایجاد بستر یکپارچه برای آموزش آنلاین</li>
+                        <li>افزایش دسترسی دانشجویان به منابع آموزشی</li>
+                        <li>کاهش هزینه‌های آموزشی م institutions</li>
+                        <li>ارائه تجربه کاربری مناسب برای اساتید و دانشجویان</li>
+                        <li>ایجاد سیستم گزارش‌گیری جامع برای مدیریت</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">ویژگی‌های کلیدی</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div class="glass" style="padding: 1rem; border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📹</div>
+                            <h5>پخش زنده ویدیو</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">
+                                امکان برگزاری کلاس‌های زنده با کیفیت بالا
+                            </p>
+                        </div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                            <h5>چت تعاملی</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">
+                                سیستم پیام‌رسانی برای تعامل دانشجو و استاد
+                            </p>
+                        </div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                            <h5>آزمون آنلاین</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">
+                                برگزاری آزمون‌ها و ارزیابی‌های آنلاین
+                            </p>
+                        </div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                            <h5>گزارش‌گیری</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">
+                                گزارش‌های جامع از عملکرد دانشجویان
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Required Skills -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">🎯 مهارت‌های مورد نیاز</h3>
+                    <p class="card-subtitle">تکنولوژی‌ها و مهارت‌های لازم برای این پروژه</p>
+                </div>
+                
+                <div id="requiredSkills">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;">
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #0055FF, #0066ff);">React</span>
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #28a745, #2db45d);">Node.js</span>
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #FF6B00, #ff7a1a);">MongoDB</span>
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #6f42c1, #7e4fc9);">Express</span>
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #17a2b8, #1ab6d0);">JWT</span>
+                        <span class="skill-tag" style="background: linear-gradient(135deg, #e83e8c, #f06292);">Socket.io</span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">سطح مهارت مورد انتظار</h4>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span>مبتدی</span>
+                        <div style="flex: 1; position: relative;">
+                            <div style="height: 8px; background: #e1e5e9; border-radius: 4px;">
+                                <div style="width: 75%; height: 100%; background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange)); border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <span>حرفه‌ای</span>
+                    </div>
+                    <p style="text-align: center; margin-top: 0.5rem; color: var(--text-light);">
+                        سطح مورد انتظار: متوسط به بالا
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">مهارت‌های نرم</h4>
+                    <ul style="line-height: 1.8;">
+                        <li>کار تیمی و همکاری مؤثر</li>
+                        <li>حل مسئله و تفکر تحلیلی</li>
+                        <li>یادگیری سریع تکنولوژی‌های جدید</li>
+                        <li>ارتباط مؤثر با تیم و مشتری</li>
+                        <li>مدیریت زمان و اولویت‌بندی</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Company Info -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">🏢 اطلاعات شرکت</h3>
+                    <p class="card-subtitle">درباره شرکت کارفرما</p>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg" 
+                         alt="شرکت نوآوران فناوری" 
+                         style="width: 80px; height: 80px; border-radius: 15px; object-fit: cover;">
+                    <div>
+                        <h4>شرکت نوآوران فناوری</h4>
+                        <p style="color: var(--text-light); margin: 0;">نرم‌افزار و فناوری</p>
+                        <p style="color: var(--text-light); margin: 0; font-size: 0.9rem;">50-200 نفر</p>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">درباره شرکت</h4>
+                    <p style="line-height: 1.8;">
+                        شرکت پیشرو در توسعه راهکارهای نرم‌افزاری سفارشی برای کسب‌وکارهای بزرگ. 
+                        با بیش از 10 سال تجربه در حوزه‌های بانکداری، بیمه و تجارت الکترونیک. 
+                        این شرکت به دنبال جذب استعدادهای جوان و خلاق برای توسعه تیم خود است.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">مزایای همکاری</h4>
+                    <ul style="line-height: 1.8;">
+                        <li>حقوق و مزایای رقابتی</li>
+                        <li>فرصت یادگیری از متخصصان باتجربه</li>
+                        <li>محیط کاری حرفه‌ای و دوستانه</li>
+                        <li>امکان ادامه همکاری پس از اتمام پروژه</li>
+                        <li>گواهینامه تجربه کاری رسمی</li>
+                    </ul>
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="https://techinnovators.ir" target="_blank" class="btn btn-outline">
+                        مشاهده وب‌سایت شرکت
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project Timeline -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">📅 زمان‌بندی پروژه</h3>
+                    <p class="card-subtitle">مراحل و مهلت‌های زمانی</p>
+                </div>
+                
+                <div style="position: relative; padding-right: 2rem;">
+                    <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--primary-blue), var(--accent-orange));"></div>
+                    
+                    <div style="position: relative; margin-bottom: 2rem;">
+                        <div style="position: absolute; right: -1.5rem; top: 0.5rem; width: 12px; height: 12px; background: var(--primary-blue); border-radius: 50%;"></div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                            <h4 style="color: var(--primary-blue);">فاز 1: طراحی و تحلیل (4 هفته)</h4>
+                            <p style="margin: 0.5rem 0;">تحلیل نیازمندی‌ها، طراحی معماری سیستم و تهیه مستندات فنی</p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                مهلت: <span id="phase1Deadline">15 دی 1403</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; margin-bottom: 2rem;">
+                        <div style="position: absolute; right: -1.5rem; top: 0.5rem; width: 12px; height: 12px; background: var(--accent-orange); border-radius: 50%;"></div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                            <h4 style="color: var(--accent-orange);">فاز 2: توسعه Backend (6 هفته)</h4>
+                            <p style="margin: 0.5rem 0;">توسعه APIها، پایگاه داده و سیستم احراز هویت</p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                مهلت: <span id="phase2Deadline">1 اسفند 1403</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative; margin-bottom: 2rem;">
+                        <div style="position: absolute; right: -1.5rem; top: 0.5rem; width: 12px; height: 12px; background: #28a745; border-radius: 50%;"></div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                            <h4 style="color: #28a745;">فاز 3: توسعه Frontend (4 هفته)</h4>
+                            <p style="margin: 0.5rem 0;">طراحی و توسعه رابط کاربری با React و پیاده‌سازی تعاملات</p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                مهلت: <span id="phase3Deadline">15 فروردین 1404</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative;">
+                        <div style="position: absolute; right: -1.5rem; top: 0.5rem; width: 12px; height: 12px; background: #6f42c1; border-radius: 50%;"></div>
+                        <div class="glass" style="padding: 1rem; border-radius: 10px;">
+                            <h4 style="color: #6f42c1;">فاز 4: تست و راه‌اندازی (2 هفته)</h4>
+                            <p style="margin: 0.5rem 0;">تست نهایی، رفع باگ‌ها و راه‌اندازی در محیط production</p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                مهلت: <span id="finalDeadline">1 اردیبهشت 1404</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Section -->
+            <div class="card glass" style="grid-column: span 2;">
+                <div class="card-header">
+                    <h3 class="card-title">🚀 ارسال پیشنهاد</h3>
+                    <p class="card-subtitle">پیشنهاد خود را برای این پروژه ارسال کنید</p>
+                </div>
+                
+                <form id="applicationForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div>
+                            <div class="form-group">
+                                <label class="form-label">نام و نام خانوادگی</label>
+                                <input type="text" class="form-control" id="applicantName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">ایمیل</label>
+                                <input type="email" class="form-control" id="applicantEmail" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">تلفن</label>
+                                <input type="tel" class="form-control" id="applicantPhone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">دانشگاه</label>
+                                <select class="form-control" id="applicantUniversity" required>
+                                    <option value="">انتخاب دانشگاه...</option>
+                                    <option value="دانشگاه تهران">دانشگاه تهران</option>
+                                    <option value="دانشگاه صنعتی شریف">دانشگاه صنعتی شریف</option>
+                                    <option value="دانشگاه صنعتی امیرکبیر">دانشگاه صنعتی امیرکبیر</option>
+                                    <option value="دانشگاه علم و صنعت ایران">دانشگاه علم و صنعت ایران</option>
+                                    <option value="دانشگاه شهید بهشتی">دانشگاه شهید بهشتی</option>
+                                    <option value="سایر">سایر</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="form-group">
+                                <label class="form-label">رشته تحصیلی</label>
+                                <input type="text" class="form-control" id="applicantMajor" placeholder="مثلاً: علوم کامپیوتر" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">معدل</label>
+                                <input type="number" class="form-control" id="applicantGPA" min="10" max="20" step="0.1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">سال تحصیلی</label>
+                                <select class="form-control" id="applicantYear" required>
+                                    <option value="">انتخاب سال...</option>
+                                    <option value="1">سال اول</option>
+                                    <option value="2">سال دوم</option>
+                                    <option value="3">سال سوم</option>
+                                    <option value="4">سال چهارم</option>
+                                    <option value="5">سال پنجم</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">رزومه (PDF)</label>
+                                <input type="file" class="form-control" id="applicantResume" accept=".pdf" required>
+                                <small style="color: var(--text-light);">
+                                    فایل PDF حداکثر 5MB
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label class="form-label">توضیحات اضافی</label>
+                        <textarea class="form-control" id="applicantCoverLetter" rows="4" 
+                                  placeholder="دلایل علاقه‌مندی به این پروژه، تجربیات مرتبط و مهارت‌های خاص شما..."></textarea>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(0, 85, 255, 0.05); border-radius: 10px; border: 1px solid rgba(0, 85, 255, 0.1);">
+                        <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">تأییدیه‌ها</h4>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <label style="display: flex; align-items: start; gap: 0.5rem;">
+                                <input type="checkbox" required style="margin-top: 0.25rem;">
+                                <span style="font-size: 0.9rem;">
+                                    تأیید می‌کنم که اطلاعات ارائه‌شده صحیح است و مسئولیت هرگونه اشتباه بر عهده من است.
+                                </span>
+                            </label>
+                            <label style="display: flex; align-items: start; gap: 0.5rem;">
+                                <input type="checkbox" required style="margin-top: 0.25rem;">
+                                <span style="font-size: 0.9rem;">
+                                    با <a href="#" style="color: var(--primary-blue);">شرایط و قوانین</a> استفاده از پلتفرم کاردرس موافقت می‌کنم.
+                                </span>
+                            </label>
+                            <label style="display: flex; align-items: start; gap: 0.5rem;">
+                                <input type="checkbox" required style="margin-top: 0.25rem;">
+                                <span style="font-size: 0.9rem;">
+                                    اجازه می‌دهم اطلاعات من برای شرکت کارفرما جهت بررسی پیشنهاد ارسال شود.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1; padding: 1rem;">
+                            ارسال پیشنهاد
+                        </button>
+                        <button type="button" class="btn btn-outline" style="flex: 1; padding: 1rem;" onclick="saveDraft()">
+                            ذخیره پیش‌نویس
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Similar Projects -->
+            <div class="card glass" style="grid-column: span 2;">
+                <div class="card-header">
+                    <h3 class="card-title">🎯 پروژه‌های مشابه</h3>
+                    <p class="card-subtitle">پروژه‌های دیگر که ممکن است علاقه‌مند باشید</p>
+                </div>
+                
+                <div id="similarProjects" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Similar projects will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-4">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Project data
+        const projectData = {
+            id: 1,
+            title: 'توسعه سیستم مدیریت آموزش آنلاین',
+            company: 'شرکت نوآوران فناوری',
+            type: 'paid',
+            duration: '3 ماه',
+            budget: '15-20 میلیون تومان',
+            deadline: '2025-03-15',
+            description: 'این پروژه شامل طراحی و توسعه یک پلتفرم آموزش آنلاین کامل است که به دانشگاه‌ها و مؤسسات آموزشی امکان می‌دهد دوره‌های خود را به صورت آنلاین ارائه دهند.',
+            skills: ['React', 'Node.js', 'MongoDB', 'Express', 'JWT', 'Socket.io'],
+            requirements: [
+                'تجربه کار با React و Node.js',
+                'آشنایی با پایگاه داده MongoDB',
+                'دانش کافی در زمینه احراز هویت JWT',
+                'توانایی کار در تیم و مدیریت زمان'
+            ]
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProjectData();
+            loadSimilarProjects();
+            setupEventListeners();
+            autofillForm();
+        });
+        
+        function loadProjectData() {
+            // Update page with project data
+            document.getElementById('projectTitle').textContent = projectData.title;
+            document.getElementById('projectCompany').textContent = projectData.company;
+            document.getElementById('projectType').textContent = 
+                projectData.type === 'paid' ? 'پولی' : 
+                projectData.type === 'academic' ? 'دانشگاهی' : 'رزومه‌ای';
+            document.getElementById('projectDuration').textContent = projectData.duration;
+            document.getElementById('projectBudget').textContent = projectData.budget;
+            document.getElementById('projectDescription').textContent = projectData.description;
+        }
+        
+        function loadSimilarProjects() {
+            const similarProjects = [
+                {
+                    id: 2,
+                    title: 'تحلیل داده‌های فروش با یادگیری ماشین',
+                    company: 'استارتاپ داده‌پردازان هوشمند',
+                    type: 'academic',
+                    duration: '2 ماه',
+                    match: 85
+                },
+                {
+                    id: 3,
+                    title: 'طراحی اپلیکیشن مدیریت وظایف تیمی',
+                    company: 'گروه نرم‌افزاری پیشرفته',
+                    type: 'resume-only',
+                    duration: '6 هفته',
+                    match: 78
+                },
+                {
+                    id: 4,
+                    title: 'بهینه‌سازی عملکرد دیتابیس شرکت',
+                    company: 'شرکت نوآوران فناوری',
+                    type: 'paid',
+                    duration: '1 ماه',
+                    match: 72
+                }
+            ];
+            
+            const container = document.getElementById('similarProjects');
+            container.innerHTML = similarProjects.map(project => `
+                <div class="card" style="cursor: pointer;" onclick="window.location.href='project-detail.html?id=${project.id}'">
+                    <div class="card-header">
+                        <h4 style="margin: 0;">${project.title}</h4>
+                        <p style="margin: 0.25rem 0; color: var(--text-light); font-size: 0.9rem;">
+                            ${project.company}
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                            <span class="project-type ${project.type}" style="padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                                ${project.type === 'paid' ? 'پولی' : project.type === 'academic' ? 'دانشگاهی' : 'رزومه‌ای'}
+                            </span>
+                            <span style="color: var(--accent-orange); font-weight: bold;">
+                                ${project.duration}
+                            </span>
+                        </div>
+                    </div>
+                    <div style="padding: 1rem; border-top: 1px solid #e1e5e9;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.9rem; color: var(--text-light);">
+                                تطابق: ${project.match}%
+                            </span>
+                            <span class="btn btn-outline btn-sm">
+                                مشاهده جزئیات
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('applicationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitApplication();
+            });
+            
+            // File upload validation
+            document.getElementById('applicantResume').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    if (file.type !== 'application/pdf') {
+                        showMessage('لطفاً فقط فایل PDF آپلود کنید', 'error');
+                        e.target.value = '';
+                        return;
+                    }
+                    
+                    if (file.size > 5 * 1024 * 1024) { // 5MB
+                        showMessage('حجم فایل نباید بیشتر از 5MB باشد', 'error');
+                        e.target.value = '';
+                        return;
+                    }
+                }
+            });
+        }
+        
+        function autofillForm() {
+            // Auto-fill form with current user data
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.name) {
+                document.getElementById('applicantName').value = currentUser.name;
+            }
+            if (currentUser.email) {
+                document.getElementById('applicantEmail').value = currentUser.email;
+            }
+        }
+        
+        function submitApplication() {
+            const formData = {
+                projectId: projectData.id,
+                projectTitle: projectData.title,
+                name: document.getElementById('applicantName').value,
+                email: document.getElementById('applicantEmail').value,
+                phone: document.getElementById('applicantPhone').value,
+                university: document.getElementById('applicantUniversity').value,
+                major: document.getElementById('applicantMajor').value,
+                gpa: document.getElementById('applicantGPA').value,
+                year: document.getElementById('applicantYear').value,
+                coverLetter: document.getElementById('applicantCoverLetter').value,
+                submitDate: new Date().toISOString()
+            };
+            
+            // Validate form
+            if (!formData.name || !formData.email || !formData.university || !formData.major) {
+                showMessage('لطفاً تمام فیلدهای الزامی را پر کنید', 'error');
+                return;
+            }
+            
+            // Simulate application submission
+            showMessage('در حال ارسال پیشنهاد...', 'info');
+            
+            setTimeout(() => {
+                // Store application in localStorage
+                const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                applications.push(formData);
+                localStorage.setItem('applications', JSON.stringify(applications));
+                
+                showMessage('پیشنهاد شما با موفقیت ارسال شد!', 'success');
+                
+                // Reset form
+                setTimeout(() => {
+                    document.getElementById('applicationForm').reset();
+                    autofillForm();
+                }, 2000);
+                
+                // Redirect to dashboard after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'dashboard-student.html';
+                }, 3000);
+            }, 2000);
+        }
+        
+        function saveDraft() {
+            const formData = {
+                name: document.getElementById('applicantName').value,
+                email: document.getElementById('applicantEmail').value,
+                phone: document.getElementById('applicantPhone').value,
+                university: document.getElementById('applicantUniversity').value,
+                major: document.getElementById('applicantMajor').value,
+                gpa: document.getElementById('applicantGPA').value,
+                year: document.getElementById('applicantYear').value,
+                coverLetter: document.getElementById('applicantCoverLetter').value
+            };
+            
+            localStorage.setItem('applicationDraft', JSON.stringify(formData));
+            showMessage('پیش‌نویس ذخیره شد', 'success');
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('projectMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'projectMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

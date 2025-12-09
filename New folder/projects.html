@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پروژه‌ها - کاردرس</title>
+    <meta name="description" content="مشاهده همه پروژه‌های موجود در پلتفرم کاردرس - پروژه‌های پولی، دانشگاهی و رزومه‌ای.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Projects Header -->
+    <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 4rem 0 2rem 0; margin-top: 80px; color: white; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">همه پروژه‌ها</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">
+                بیش از 300 پروژه واقعی از شرکت‌های معتبر منتظر شما هستند
+            </p>
+        </div>
+    </section>
+
+    <!-- Projects Container -->
+    <div class="container" style="padding: 4rem 0;">
+        <!-- Filters -->
+        <div class="card glass" style="margin-bottom: 3rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem;">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">نوع پروژه</label>
+                    <select id="projectTypeFilter" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 10px;">
+                        <option value="">همه نوع‌ها</option>
+                        <option value="paid">پولی</option>
+                        <option value="academic">دانشگاهی</option>
+                        <option value="resume-only">رزومه‌ای</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">دسته‌بندی</label>
+                    <select id="categoryFilter" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 10px;">
+                        <option value="">همه دسته‌ها</option>
+                        <option value="web">توسعه وب</option>
+                        <option value="mobile">توسعه موبایل</option>
+                        <option value="ai">هوش مصنوعی</option>
+                        <option value="data">علم داده</option>
+                        <option value="ui">طراحی UI/UX</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">مهارت مورد نیاز</label>
+                    <select id="skillFilter" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 10px;">
+                        <option value="">همه مهارت‌ها</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="react">React</option>
+                        <option value="nodejs">Node.js</option>
+                        <option value="tensorflow">TensorFlow</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: end;">
+                    <button class="btn btn-primary" onclick="applyFilters()" style="width: 100%;">
+                        اعمال فیلترها
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="dashboard-grid">
+            <!-- Projects will be loaded here -->
+        </div>
+
+        <!-- Load More Button -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-outline" onclick="loadMoreProjects()">
+                بارگذاری پروژه‌های بیشتر
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 3rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-4">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Sample projects data
+        const allProjects = [
+            {
+                id: 1,
+                title: 'توسعه سیستم مدیریت آموزش آنلاین',
+                company: 'شرکت نوآوران فناوری',
+                type: 'paid',
+                category: 'web',
+                skills: ['React', 'Node.js', 'MongoDB', 'Express'],
+                duration: '3 ماه',
+                budget: '15-20 میلیون تومان',
+                description: 'طراحی و توسعه یک پلتفرم آموزش آنلاین کامل با قابلیت‌های مدیریت دوره‌ها، ویدیوهای آموزشی، تمرین‌ها و سیستم ارزیابی.',
+                deadline: '2025-03-15',
+                applications: 12,
+                logo: 'https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg'
+            },
+            {
+                id: 2,
+                title: 'تحلیل داده‌های فروش با یادگیری ماشین',
+                company: 'استارتاپ داده‌پردازان هوشمند',
+                type: 'academic',
+                category: 'data',
+                skills: ['Python', 'Pandas', 'TensorFlow', 'Scikit-learn'],
+                duration: '2 ماه',
+                budget: 'پروژه دانشگاهی',
+                description: 'تحلیل داده‌های فروش یک سال گذشته شرکت با هدف پیش‌بینی روند فروش آینده.',
+                deadline: '2025-02-28',
+                applications: 8,
+                logo: 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/36beb3d70febf2b9df2d0ec76059ca992f38c4d5.jpg'
+            },
+            {
+                id: 3,
+                title: 'طراحی اپلیکیشن مدیریت وظایف تیمی',
+                company: 'گروه نرم‌افزاری پیشرفته',
+                type: 'resume-only',
+                category: 'mobile',
+                skills: ['React Native', 'Redux', 'Firebase', 'TypeScript'],
+                duration: '6 هفته',
+                budget: 'تجربه کاری + رزومه',
+                description: 'توسعه یک اپلیکیشن موبایل برای مدیریت وظایف تیمی با قابلیت assign کردن کارها.',
+                deadline: '2025-02-10',
+                applications: 15,
+                logo: 'https://kimi-web-img.moonshot.cn/img/www.infomazeelite.com/f7cb478dd51558198cc8afce72c3f57b790b3d04.png'
+            },
+            {
+                id: 4,
+                title: 'بهینه‌سازی عملکرد دیتابیس PostgreSQL',
+                company: 'شرکت نوآوران فناوری',
+                type: 'paid',
+                category: 'data',
+                skills: ['PostgreSQL', 'Query Optimization', 'Indexing', 'Linux'],
+                duration: '1 ماه',
+                budget: '8-12 میلیون تومان',
+                description: 'بررسی و بهینه‌سازی عملکرد دیتابیس PostgreSQL شرکت که با حجم زیادی از داده‌ها کار می‌کند.',
+                deadline: '2025-01-30',
+                applications: 6,
+                logo: 'https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg'
+            },
+            {
+                id: 5,
+                title: 'ساخت چت‌بات هوشمند برای پشتیبانی مشتریان',
+                company: 'استارتاپ داده‌پردازان هوشمند',
+                type: 'academic',
+                category: 'ai',
+                skills: ['Python', 'NLTK', 'TensorFlow', 'Flask'],
+                duration: '4 ماه',
+                budget: 'پروژه پایان‌نامه',
+                description: 'توسعه یک چت‌بات هوشمند با قابلیت پاسخ به سوالات متداول مشتریان.',
+                deadline: '2025-04-15',
+                applications: 10,
+                logo: 'https://kimi-web-img.moonshot.cn/img/img.freepik.com/36beb3d70febf2b9df2d0ec76059ca992f38c4d5.jpg'
+            },
+            {
+                id: 6,
+                title: 'طراحی سیستم مانیتورینگ سرورها',
+                company: 'گروه نرم‌افزاری پیشرفته',
+                type: 'paid',
+                category: 'web',
+                skills: ['Golang', 'InfluxDB', 'Grafana', 'Docker'],
+                duration: '2.5 ماه',
+                budget: '18-25 میلیون تومان',
+                description: 'ساخت یک سیستم مانیتورینگ جامع برای سرورهای شرکت شامل وضعیت سلامت، بار سیستم و هشدارها.',
+                deadline: '2025-03-30',
+                applications: 18,
+                logo: 'https://kimi-web-img.moonshot.cn/img/www.infomazeelite.com/f7cb478dd51558198cc8afce72c3f57b790b3d04.png'
+            }
+        ];
+        
+        let currentProjects = [...allProjects];
+        let displayedProjects = 0;
+        const projectsPerPage = 6;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProjects();
+            setupEventListeners();
+        });
+        
+        function loadProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const projectsToShow = currentProjects.slice(displayedProjects, displayedProjects + projectsPerPage);
+            
+            if (displayedProjects === 0) {
+                grid.innerHTML = '';
+            }
+            
+            projectsToShow.forEach(project => {
+                const projectCard = createProjectCard(project);
+                grid.appendChild(projectCard);
+            });
+            
+            displayedProjects += projectsToShow.length;
+            
+            // Animate new cards
+            anime({
+                targets: '.project-card',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuart'
+            });
+        }
+        
+        function createProjectCard(project) {
+            const card = document.createElement('div');
+            card.className = 'project-card card glass';
+            card.style.cursor = 'pointer';
+            card.onclick = () => window.location.href = `project-detail.html?id=${project.id}`;
+            
+            card.innerHTML = `
+                <div class="project-header" style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="${project.logo}" alt="${project.company}" style="width: 50px; height: 50px; border-radius: 10px; object-fit: cover;">
+                        <div>
+                            <h3 class="project-title">${project.title}</h3>
+                            <p style="color: var(--text-light); margin: 0;">${project.company}</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="project-type ${project.type}" style="padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">
+                            ${project.type === 'paid' ? 'پولی' : project.type === 'academic' ? 'دانشگاهی' : 'رزومه‌ای'}
+                        </div>
+                        <div style="font-size: 0.9rem; color: var(--accent-orange); font-weight: 600;">
+                            ${project.budget}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-description" style="margin-bottom: 1rem; line-height: 1.6;">
+                    ${project.description}
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <div style="font-size: 0.9rem; color: var(--text-light);">
+                        ⏱ ${project.duration} | 📅 ${project.deadline}
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--primary-blue);">
+                        ${project.applications} متقاضی
+                    </div>
+                </div>
+                
+                <div class="project-skills" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    ${project.skills.map(skill => `
+                        <span class="requirement-tag" style="background: rgba(0, 85, 255, 0.1); color: var(--primary-blue); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">
+                            ${skill}
+                        </span>
+                    `).join('')}
+                </div>
+                
+                <button class="btn btn-primary w-100" onclick="event.stopPropagation(); applyForProject(${project.id})">
+                    ارسال پیشنهاد
+                </button>
+            `;
+            
+            return card;
+        }
+        
+        function setupEventListeners() {
+            // Filter change handlers
+            document.getElementById('projectTypeFilter').addEventListener('change', applyFilters);
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('skillFilter').addEventListener('change', applyFilters);
+        }
+        
+        function applyFilters() {
+            const typeFilter = document.getElementById('projectTypeFilter').value;
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const skillFilter = document.getElementById('skillFilter').value;
+            
+            currentProjects = allProjects.filter(project => {
+                const typeMatch = !typeFilter || project.type === typeFilter;
+                const categoryMatch = !categoryFilter || project.category === categoryFilter;
+                const skillMatch = !skillFilter || project.skills.some(skill => skill.toLowerCase().includes(skillFilter.toLowerCase()));
+                
+                return typeMatch && categoryMatch && skillMatch;
+            });
+            
+            displayedProjects = 0;
+            document.getElementById('projectsGrid').innerHTML = '';
+            loadProjects();
+            
+            showMessage(`${currentProjects.length} پروژه با فیلترهای انتخاب‌شده یافت شد`, 'info');
+        }
+        
+        function loadMoreProjects() {
+            if (displayedProjects < currentProjects.length) {
+                loadProjects();
+            } else {
+                showMessage('همه پروژه‌ها نمایش داده شده‌اند', 'info');
+            }
+        }
+        
+        function applyForProject(projectId) {
+            showMessage(`در حال ارسال پیشنهاد برای پروژه ${projectId}...`, 'info');
+            
+            setTimeout(() => {
+                showMessage('پیشنهاد شما با موفقیت ارسال شد', 'success');
+                // Update application count
+                const project = allProjects.find(p => p.id === projectId);
+                if (project) {
+                    project.applications++;
+                    // Refresh the display
+                    const projectCards = document.querySelectorAll('.project-card');
+                    projectCards.forEach(card => {
+                        if (card.onclick.toString().includes(projectId)) {
+                            const applicationsElement = card.querySelector('.project-applications');
+                            if (applicationsElement) {
+                                applicationsElement.textContent = `${project.applications} متقاضی`;
+                            }
+                        }
+                    });
+                }
+            }, 2000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('projectsMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'projectsMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+        
+        // Initialize with all projects
+        loadProjects();
+    </script>
+</body>
+</html>

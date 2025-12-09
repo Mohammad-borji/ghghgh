@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رزومه علی احمدی - کاردرس</title>
+    <meta name="description" content="رزومه حرفه‌ای علی احمدی - دانشجوی علوم کامپیوتر دانشگاه تهران با تخصص در توسعه نرم‌افزار و یادگیری ماشین.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            margin-top: 80px;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-100px, -100px) rotate(360deg); }
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 1.5rem auto;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid #e1e5e9;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .about-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, var(--primary-blue), #0066ff);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 85, 255, 0.3);
+        }
+        
+        .experience-item {
+            border-left: 3px solid var(--primary-blue);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+        }
+        
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-company {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .experience-description {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        
+        .project-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .project-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-company {
+            color: var(--accent-orange);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .project-description {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .project-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .project-skill {
+            background: rgba(0, 85, 255, 0.1);
+            color: var(--primary-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .education-item {
+            background: rgba(255, 107, 0, 0.1);
+            border: 1px solid rgba(255, 107, 0, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .education-degree {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+        }
+        
+        .education-university {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .education-details {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .education-description {
+            line-height: 1.6;
+        }
+        
+        .contact-section {
+            text-align: center;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .share-section {
+            background: rgba(111, 66, 193, 0.1);
+            border: 1px solid rgba(111, 66, 193, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+        }
+        
+        .share-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #6f42c1;
+            margin-bottom: 1rem;
+        }
+        
+        .share-link {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+            margin: 1rem 0;
+            word-break: break-all;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .skill-graph-container {
+            height: 300px;
+            margin: 2rem 0;
+        }
+        
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-orange));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 85, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .floating-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(0, 85, 255, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 1rem;
+            }
+            
+            .profile-header {
+                padding: 2rem 1rem;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .profile-contact {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .experience-item {
+                padding-left: 1rem;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+            }
+            
+            .floating-action {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <img src="https://kimi-web-img.moonshot.cn/img/media.cnn.com/b20126122cbad7613aa2d08fc8ce12e405847ee5.jpg" 
+                 alt="علی احمدی" class="profile-avatar">
+            <h1 class="profile-name">علی احمدی</h1>
+            <p class="profile-title">دانشجوی علوم کامپیوتر - توسعه‌دهنده نرم‌افزار</p>
+            <div class="profile-contact">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>ali.ahmadi@ut.ac.ir</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>0912-345-6789</span>
+                </div>
+                <div class="contact-item">
+                    <span>🎓</span>
+                    <span>دانشگاه تهران</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>تهران، ایران</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Stats -->
+        <div class="profile-stats">
+            <div class="stat-card glass">
+                <div class="stat-number">15</div>
+                <div class="stat-label">پروژه تکمیل‌شده</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">میانگین امتیاز</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number">25</div>
+                <div class="stat-label">مهارت فنی</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-number">8</div>
+                <div class="stat-label">ماه تجربه</div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>👨‍💻</span>
+                درباره من
+            </h2>
+            <div class="about-text">
+                دانشجوی سال آخر رشته علوم کامپیوتر در دانشگاه تهران با تمرکز بر توسعه نرم‌افزار و یادگیری ماشین. 
+                تجربه کار بر روی پروژه‌های واقعی را از طریق پلتفرم کاردرس کسب کرده‌ام و به دنبال فرصت‌هایی هستم 
+                که بتوانم دانش و مهارت‌های خود را در محیط‌های حرفه‌ای به‌کار گیرم. علاقه‌مند به حل مسائل پیچیده 
+                و یادگیری تکنولوژی‌های جدید هستم.
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>🛠️</span>
+                مهارت‌ها
+            </h2>
+            <div class="skills-container" id="skillsContainer">
+                <div class="skill-item">Python</div>
+                <div class="skill-item">JavaScript</div>
+                <div class="skill-item">React</div>
+                <div class="skill-item">Node.js</div>
+                <div class="skill-item">SQL</div>
+                <div class="skill-item">MongoDB</div>
+                <div class="skill-item">Machine Learning</div>
+                <div class="skill-item">Git</div>
+                <div class="skill-item">Docker</div>
+                <div class="skill-item">AWS</div>
+                <div class="skill-item">TensorFlow</div>
+                <div class="skill-item">Pandas</div>
+            </div>
+        </div>
+
+        <!-- Skill Graph Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>📊</span>
+                نمودار مهارت‌ها
+            </h2>
+            <div class="skill-graph-container">
+                <div id="skillChart" style="width: 100%; height: 300px;"></div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>💼</span>
+                تجربه کاری
+            </h2>
+            
+            <div class="experience-item">
+                <div class="experience-title">توسعه‌دهنده فول‌استک</div>
+                <div class="experience-company">شرکت نوآوران فناوری</div>
+                <div class="experience-date">شهریور 1403 - آبان 1403</div>
+                <div class="experience-description">
+                    توسعه سیستم مدیریت آموزش آنلاین با React و Node.js. طراحی و پیاده‌سازی قابلیت‌های احراز هویت، 
+                    مدیریت دوره‌ها، ویدیوهای آموزشی و سیستم آزمون آنلاین. همکاری در تیم 4 نفره با استفاده از Git و Docker.
+                </div>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-title">کارآموز داده‌کاوی</div>
+                <div class="experience-company">استارتاپ داده‌پردازان هوشمند</div>
+                <div class="experience-date">مرداد 1403 - شهریور 1403</div>
+                <div class="experience-description">
+                    تحلیل داده‌های فروش یک سال گذشته با استفاده از Python و Pandas. ساخت مدل‌های پیش‌بینی فروش با TensorFlow 
+                    و ارائه گزارش‌های تحلیلی به تیم مدیریت. بهینه‌سازی فرآیندهای داده‌کاوی و کاهش زمان تحلیل به میزان 40%.
+                </div>
+            </div>
+            
+            <div class="experience-item">
+                <div class="experience-title">توسعه‌دهنده موبایل</div>
+                <div class="experience-company">گروه نرم‌افزاری پیشرفته</div>
+                <div class="experience-date">تیر 1403 - مرداد 1403</div>
+                <div class="experience-description">
+                    طراحی و توسعه اپلیکیشن مدیریت وظایف تیمی با React Native. پیاده‌سازی قابلیت‌های چت، اشتراک‌گذاری فایل 
+                    و اعلان‌ها. تست و بهینه‌سازی عملکرد اپلیکیشن برای بیش از 1000 کاربر همزمان.
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>🚀</span>
+                پروژه‌ها
+            </h2>
+            
+            <div class="project-item">
+                <div class="project-title">سیستم مدیریت آموزش آنلاین</div>
+                <div class="project-company">شرکت نوآوران فناوری</div>
+                <div class="project-description">
+                    پلتفرم جامع آموزش آنلاین با قابلیت‌های پخش زنده، مدیریت دوره‌ها، آزمون آنلاین و گواهینامه‌های دیجیتال. 
+                    طراحی شده برای دانشگاه‌ها و مؤسسات آموزشی.
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">React</span>
+                    <span class="project-skill">Node.js</span>
+                    <span class="project-skill">MongoDB</span>
+                    <span class="project-skill">Socket.io</span>
+                    <span class="project-skill">JWT</span>
+                </div>
+            </div>
+            
+            <div class="project-item">
+                <div class="project-title">تحلیل داده‌های فروش با ML</div>
+                <div class="project-company">استارتاپ داده‌پردازان هوشمند</div>
+                <div class="project-description">
+                    تحلیل مجموعه داده‌های فروش یک سال گذشته و ساخت مدل‌های پیش‌بینی با دقت 85%. 
+                    ارائه داشبورد تحلیلی برای تیم مدیریت با قابلیت فیلترینگ و گزارش‌گیری.
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">Python</span>
+                    <span class="project-skill">Pandas</span>
+                    <span class="project-skill">TensorFlow</span>
+                    <span class="project-skill">Matplotlib</span>
+                    <span class="project-skill">Plotly</span>
+                </div>
+            </div>
+            
+            <div class="project-item">
+                <div class="project-title">اپلیکیشن مدیریت وظایف تیمی</div>
+                <div class="project-company">گروه نرم‌افزاری پیشرفته</div>
+                <div class="project-description">
+                    اپلیکیشن موبایل برای مدیریت پروژه‌ها و وظایف تیمی با قابلیت چت، اشتراک‌گذاری فایل و اعلان‌ها. 
+                    طراحی شده برای تیم‌های کوچک و متوسط.
+                </div>
+                <div class="project-skills">
+                    <span class="project-skill">React Native</span>
+                    <span class="project-skill">Firebase</span>
+                    <span class="project-skill">Redux</span>
+                    <span class="project-skill">TypeScript</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education Section -->
+        <div class="section">
+            <h2 class="section-title">
+                <span>🎓</span>
+                تحصیلات
+            </h2>
+            
+            <div class="education-item">
+                <div class="education-degree">کارشناسی علوم کامپیوتر</div>
+                <div class="education-university">دانشگاه تهران</div>
+                <div class="education-details">
+                    معدل: 18.5 | سال ورود: 1400 | سال فارغ‌التحصیلی: 1404 (پیش‌بینی)
+                </div>
+                <div class="education-description">
+                    تمرکز بر دروس توسعه نرم‌افزار، یادگیری ماشین، پایگاه داده‌ها و سیستم‌های عامل. 
+                    شرکت در پروژه‌های تحقیقاتی و فعالیت در انجمن علمی دانشکده.
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section contact-section">
+            <h2 class="section-title">
+                <span>📞</span>
+                تماس با من
+            </h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                برای همکاری در پروژه‌ها یا فرصت‌های شغلی، خوشحال می‌شوم با شما ارتباط برقرار کنم. 
+                همیشه به دنبال فرصت‌های جدید برای یادگیری و رشد هستم.
+            </p>
+            <div class="contact-buttons">
+                <a href="mailto:ali.ahmadi@ut.ac.ir" class="btn btn-primary">
+                    📧 ارسال ایمیل
+                </a>
+                <a href="tel:09123456789" class="btn btn-outline">
+                    📱 تماس تلفنی
+                </a>
+                <button class="btn btn-outline" onclick="shareProfile()">
+                    🔗 اشتراک‌گذاری
+                </button>
+                <button class="btn btn-outline" onclick="downloadResume()">
+                    📥 دانلود PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Share Section -->
+        <div class="share-section">
+            <div class="share-title">اشتراک‌گذاری رزومه</div>
+            <div class="share-link" id="shareLink">
+                https://kardars.ir/profile/ali-ahmadi
+            </div>
+            <div class="share-buttons">
+                <button class="btn btn-outline" onclick="copyProfileLink()">
+                    📋 کپی لینک
+                </button>
+                <button class="btn btn-outline" onclick="shareOnLinkedIn()">
+                    💼 LinkedIn
+                </button>
+                <button class="btn btn-outline" onclick="shareOnTwitter()">
+                    🐦 Twitter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="floating-action" onclick="scrollToTop()" title="بازگشت به بالا">
+        ⬆️
+    </button>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let skillChart;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSkillGraph();
+            setupAnimations();
+            setupScrollEffects();
+        });
+        
+        function initializeSkillGraph() {
+            const chartDom = document.getElementById('skillChart');
+            skillChart = echarts.init(chartDom);
+            
+            const option = {
+                title: {
+                    text: 'سطح مهارت‌ها',
+                    left: 'center',
+                    textStyle: {
+                        fontSize: 16,
+                        fontWeight: 'bold'
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis'
+                },
+                radar: {
+                    indicator: [
+                        { name: 'برنامه‌نویسی', max: 100 },
+                        { name: 'طراحی UI/UX', max: 100 },
+                        { name: 'مدیریت پروژه', max: 100 },
+                        { name: 'ارتباطات', max: 100 },
+                        { name: 'تحلیل داده', max: 100 },
+                        { name: 'توسعه وب', max: 100 },
+                        { name: 'هوش مصنوعی', max: 100 },
+                        { name: 'امنیت سایبری', max: 100 }
+                    ],
+                    radius: '60%',
+                    axisName: {
+                        color: '#666',
+                        fontSize: 12
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#e1e5e9'
+                        }
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e1e5e9'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'مهارت‌ها',
+                    type: 'radar',
+                    data: [{
+                        value: [90, 75, 80, 85, 95, 88, 85, 70],
+                        name: 'علی احمدی',
+                        areaStyle: {
+                            color: 'rgba(0, 85, 255, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#0055FF',
+                            width: 2
+                        },
+                        itemStyle: {
+                            color: '#0055FF'
+                        }
+                    }]
+                }]
+            };
+            
+            skillChart.setOption(option);
+            
+            // Make chart responsive
+            window.addEventListener('resize', function() {
+                skillChart.resize();
+            });
+        }
+        
+        function setupAnimations() {
+            // Animate profile header
+            anime({
+                targets: '.profile-header',
+                translateY: [-50, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate avatar
+            anime({
+                targets: '.profile-avatar',
+                scale: [0.8, 1],
+                opacity: [0, 1],
+                duration: 800,
+                delay: 200,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate stats cards
+            anime({
+                targets: '.stat-card',
+                translateY: [30, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100, {start: 500}),
+                duration: 600,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate sections
+            anime({
+                targets: '.section',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(200, {start: 800}),
+                duration: 800,
+                easing: 'easeOutQuart'
+            });
+            
+            // Animate skill items
+            anime({
+                targets: '.skill-item',
+                scale: [0.8, 1],
+                opacity: [0, 1],
+                delay: anime.stagger(50, {start: 1200}),
+                duration: 400,
+                easing: 'easeOutQuart'
+            });
+        }
+        
+        function setupScrollEffects() {
+            // Show/hide floating action button based on scroll
+            const floatingAction = document.querySelector('.floating-action');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    floatingAction.style.opacity = '1';
+                    floatingAction.style.transform = 'scale(1)';
+                } else {
+                    floatingAction.style.opacity = '0';
+                    floatingAction.style.transform = 'scale(0)';
+                }
+            });
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements that should animate on scroll
+            document.querySelectorAll('.experience-item, .project-item, .education-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+        
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function shareProfile() {
+            const shareSection = document.querySelector('.share-section');
+            shareSection.style.display = shareSection.style.display === 'none' ? 'block' : 'none';
+            
+            if (shareSection.style.display !== 'none') {
+                anime({
+                    targets: '.share-section',
+                    opacity: [0, 1],
+                    translateY: [20, 0],
+                    duration: 500,
+                    easing: 'easeOutQuart'
+                });
+            }
+        }
+        
+        function copyProfileLink() {
+            const shareLink = 'https://kardars.ir/profile/ali-ahmadi';
+            
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareLink).then(() => {
+                    showMessage('لینک رزومه در کلیپبورد کپی شد', 'success');
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(shareLink);
+                });
+            } else {
+                fallbackCopyTextToClipboard(shareLink);
+            }
+        }
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            textArea.style.position = 'fixed';
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showMessage('لینک رزومه در کلیپبورد کپی شد', 'success');
+            } catch (err) {
+                showMessage('خطا در کپی کردن لینک', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        function shareOnLinkedIn() {
+            const text = `رزومه حرفه‌ای من را در پلتفرم کاردرس مشاهده کنید. دانشجوی علوم کامپیوتر با تجربه در پروژه‌های واقعی و تخصص در توسعه نرم‌افزار.`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://kardars.ir/profile/ali-ahmadi')}&text=${encodeURIComponent(text)}`;
+            
+            window.open(url, '_blank');
+        }
+        
+        function shareOnTwitter() {
+            const text = `🎓 رزومه من را در پلتفرم کاردرس مشاهده کنید! #کاردرس #رزومه_دانشجویی #توسعه_نرم_افزار`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent('https://kardars.ir/profile/ali-ahmadi')}`;
+            
+            window.open(url, '_blank');
+        }
+        
+        function downloadResume() {
+            showMessage('در حال آماده‌سازی فایل PDF رزومه...', 'info');
+            
+            // Simulate PDF generation
+            setTimeout(() => {
+                const resumeContent = `
+رزومه علی احمدی
+
+اطلاعات شخصی:
+- نام: علی احمدی
+- ایمیل: ali.ahmadi@ut.ac.ir
+- تلفن: 0912-345-6789
+- دانشگاه: دانشگاه تهران
+- رشته: علوم کامپیوتر
+
+درباره من:
+دانشجوی سال آخر رشته علوم کامپیوتر در دانشگاه تهران با تمرکز بر توسعه نرم‌افزار و یادگیری ماشین.
+تجربه کار بر روی پروژه‌های واقعی را از طریق پلتفرم کاردرس کسب کرده‌ام.
+
+مهارت‌ها:
+${['Python', 'JavaScript', 'React', 'Node.js', 'SQL', 'MongoDB', 'Machine Learning', 'Git', 'Docker', 'AWS', 'TensorFlow', 'Pandas'].join(', ')}
+
+تجربه کاری:
+1. توسعه‌دهنده فول‌استک - شرکت نوآوران فناوری (شهریور 1403 - آبان 1403)
+2. کارآموز داده‌کاوی - استارتاپ داده‌پردازان هوشمند (مرداد 1403 - شهریور 1403)
+3. توسعه‌دهنده موبایل - گروه نرم‌افزاری پیشرفته (تیر 1403 - مرداد 1403)
+
+پروژه‌ها:
+1. سیستم مدیریت آموزش آنلاین
+2. تحلیل داده‌های فروش با ML
+3. اپلیکیشن مدیریت وظایف تیمی
+
+لینک رزومه: https://kardars.ir/profile/ali-ahmadi
+                `;
+                
+                const blob = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `رزومه-علی-احمدی.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                URL.revokeObjectURL(url);
+                
+                showMessage('فایل رزومه با موفقیت دانلود شد', 'success');
+            }, 2000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('profileMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'profileMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

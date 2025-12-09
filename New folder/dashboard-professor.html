@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد استاد - کاردرس</title>
+    <meta name="description" content="داشبورد استاد - مدیریت دروس، بررسی پروژه‌های دانشجویان و ارزیابی عملکرد.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-professor.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>داشبورد استاد</h1>
+                <p style="color: var(--text-light);">خوش آمدید، <span id="professorName">دکتر محمدی</span></p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="showCreateCourseModal()">
+                    درس جدید
+                </button>
+                <button class="btn btn-outline" onclick="window.location.href='projects.html'">
+                    بررسی پروژه‌ها
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="dashboard-grid" style="margin-bottom: 2rem;">
+            <div class="card glass text-center">
+                <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-blue);">3</div>
+                <div style="color: var(--text-light);">درس فعال</div>
+            </div>
+            <div class="card glass text-center">
+                <div style="font-size: 2.5rem; font-weight: bold; color: var(--accent-orange);">45</div>
+                <div style="color: var(--text-light);">دانشجو</div>
+            </div>
+            <div class="card glass text-center">
+                <div style="font-size: 2.5rem; font-weight: bold; color: #28a745;">12</div>
+                <div style="color: var(--text-light);">پروژه در دست بررسی</div>
+            </div>
+            <div class="card glass text-center">
+                <div style="font-size: 2.5rem; font-weight: bold; color: #6f42c1;">8</div>
+                <div style="color: var(--text-light);">پروژه تأیید‌شده</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Active Courses -->
+            <div class="card glass">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 class="card-title">دروس فعال</h3>
+                        <p class="card-subtitle">مدیریت دروس ترم جاری</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="showAllCourses()">
+                        مشاهده همه
+                    </button>
+                </div>
+                
+                <div id="activeCourses">
+                    <!-- Active courses will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Pending Projects -->
+            <div class="card glass">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 class="card-title">پروژه‌های در انتظار تأیید</h3>
+                        <p class="card-subtitle">بررسی و ارزیابی پروژه‌های دانشجویی</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="showAllProjects()">
+                        مشاهده همه
+                    </button>
+                </div>
+                
+                <div id="pendingProjects">
+                    <!-- Pending projects will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Course Analytics -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">📊 آنالیتیکس دروس</h3>
+                    <p class="card-subtitle">عملکرد دانشجویان در دروس مختلف</p>
+                </div>
+                
+                <div id="courseAnalytics" style="height: 300px;"></div>
+            </div>
+
+            <!-- Student Performance -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">👨‍🎓 عملکرد دانشجویان</h3>
+                    <p class="card-subtitle">ارزیابی و نمره‌دهی به پروژه‌ها</p>
+                </div>
+                
+                <div id="studentPerformance">
+                    <!-- Student performance data will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div class="card glass">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 class="card-title">💬 پیام‌های اخیر</h3>
+                        <p class="card-subtitle">مکالمات با دانشجویان و شرکت‌ها</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" onclick="window.location.href='chat.html'">
+                        همه پیام‌ها
+                    </button>
+                </div>
+                
+                <div id="recentMessages">
+                    <!-- Recent messages will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Professor Profile -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">👨‍🏫 پروفایل استاد</h3>
+                    <p class="card-subtitle">اطلاعات شخصی و تنظیمات</p>
+                </div>
+                
+                <form id="professorProfileForm">
+                    <div class="form-group">
+                        <label class="form-label">نام و نام خانوادگی</label>
+                        <input type="text" class="form-control" id="professorNameInput" 
+                               value="دکتر محمدی" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">دانشگاه</label>
+                        <input type="text" class="form-control" id="professorUniversity" 
+                               value="دانشگاه تهران" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">دانشکده</label>
+                        <input type="text" class="form-control" id="professorDepartment" 
+                               value="دانشکده مهندسی کامپیوتر" disabled>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">سمت</label>
+                        <select class="form-control" id="professorPosition" required>
+                            <option value="استادیار" selected>استادیار</option>
+                            <option value="دانشیار">دانشیار</option>
+                            <option value="استاد تمام">استاد تمام</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">رشته‌های تدریس</label>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                            <input type="text" id="courseInput" placeholder="نام درس..." style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <button type="button" onclick="addCourse()" class="btn btn-outline" style="padding: 0.5rem 1rem;">افزودن</button>
+                        </div>
+                        <div id="professorCourses" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            <!-- Courses will be added here -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">درباره من</label>
+                        <textarea class="form-control" id="professorBio" rows="4" 
+                                  placeholder="توضیحاتی درباره زمینه‌های تدریس و تحقیقاتی...">استاد تمام در زمینه مهندسی نرم‌افزار و سیستم‌های توزیع‌شده. بیش از 15 سال تجربه تدریس و تحقیق در دانشگاه‌های معتبر.</textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        ذخیره تغییرات
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Course Modal -->
+    <div id="createCourseModal" class="modal" style="display: none; position: fixed; top: 0; right: 0; left: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000;">
+        <div style="position: absolute; top: 50%; right: 50%; transform: translate(50%, -50%); background: white; border-radius: 20px; padding: 2rem; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>ایجاد درس جدید</h2>
+                <button onclick="closeCreateCourseModal()" style="background: none; border: none; font-size: 2rem; cursor: pointer;">×</button>
+            </div>
+            
+            <form id="createCourseForm">
+                <div class="form-group">
+                    <label class="form-label">نام درس</label>
+                    <input type="text" class="form-control" id="courseName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">کد درس</label>
+                    <input type="text" class="form-control" id="courseCode" required>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">واحد</label>
+                        <input type="number" class="form-control" id="courseUnits" min="1" max="4" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label="ظرفیت</label>
+                        <input type="number" class="form-control" id="courseCapacity" min="1" max="100" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label="ترم</label>
+                    <select class="form-control" id="courseSemester" required>
+                        <option value="نیمه اول 1403">نیمه اول 1403</option>
+                        <option value="نیمه دوم 1403" selected>نیمه دوم 1403</option>
+                        <option value="تابستان 1403">تابستان 1403</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">توضیحات</label>
+                    <textarea class="form-control" id="courseDescription" rows="3" 
+                              placeholder="توضیحات درس و اهداف آموزشی..."></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">ایجاد درس</button>
+                    <button type="button" onclick="closeCreateCourseModal()" class="btn btn-outline" style="flex: 1;">انصراف</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Review Modal -->
+    <div id="projectReviewModal" class="modal" style="display: none; position: fixed; top: 0; right: 0; left: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 10000;">
+        <div style="position: absolute; top: 50%; right: 50%; transform: translate(50%, -50%); background: white; border-radius: 20px; padding: 2rem; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2>بررسی پروژه</h2>
+                <button onclick="closeProjectReviewModal()" style="background: none; border: none; font-size: 2rem; cursor: pointer;">×</button>
+            </div>
+            
+            <div id="projectReviewContent">
+                <!-- Project review content will be loaded here -->
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <div class="form-group">
+                    <label class="form-label">امتیاز (4-8)</label>
+                    <input type="range" class="form-control" id="projectScore" min="4" max="8" step="0.5" value="6">
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem;">
+                        <span>4</span>
+                        <span id="scoreValue" style="font-weight: bold;">6</span>
+                        <span>8</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">توضیحات ارزیابی</label>
+                    <textarea class="form-control" id="reviewComments" rows="3" 
+                              placeholder="نظرات و پیشنهادات برای بهبود پروژه..."></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button onclick="approveProject()" class="btn btn-success" style="flex: 1;">تأیید پروژه</button>
+                    <button onclick="rejectProject()" class="btn btn-danger" style="flex: 1;">رد پروژه</button>
+                    <button onclick="closeProjectReviewModal()" class="btn btn-outline" style="flex: 1;">انصراف</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let courseAnalyticsChart;
+        let professorCourses = ['طراحی کامپایلر', 'مهندسی نرم‌افزار', 'الگوریتم‌های پیشرفته'];
+        let currentReviewProject = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProfessorData();
+            loadActiveCourses();
+            loadPendingProjects();
+            loadRecentMessages();
+            initializeAnalytics();
+            loadStudentPerformance();
+            setupEventListeners();
+            loadProfessorCourses();
+        });
+        
+        function loadProfessorData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.name) {
+                document.getElementById('professorName').textContent = currentUser.name;
+                document.getElementById('professorNameInput').value = currentUser.name;
+            }
+        }
+        
+        function loadActiveCourses() {
+            const courses = [
+                {
+                    id: 1,
+                    name: 'مهندسی نرم‌افزار',
+                    code: 'CE-401',
+                    students: 25,
+                    projects: 8,
+                    semester: 'نیمه دوم 1403',
+                    progress: 60
+                },
+                {
+                    id: 2,
+                    name: 'طراحی کامپایلر',
+                    code: 'CE-403',
+                    students: 20,
+                    projects: 5,
+                    semester: 'نیمه دوم 1403',
+                    progress: 40
+                },
+                {
+                    id: 3,
+                    name: 'الگوریتم‌های پیشرفته',
+                    code: 'CE-405',
+                    students: 18,
+                    projects: 3,
+                    semester: 'نیمه دوم 1403',
+                    progress: 25
+                }
+            ];
+            
+            const container = document.getElementById('activeCourses');
+            container.innerHTML = courses.map(course => `
+                <div class="course-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9; cursor: pointer;" 
+                     onclick="showCourseDetails(${course.id})">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div>
+                            <h4 style="margin: 0;">${course.name}</h4>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                ${course.code} - ${course.semester}
+                            </p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-blue);">${course.students}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">دانشجو</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div style="flex: 1; margin-left: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>پیشرفت</span>
+                                <span>${course.progress}%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar" style="width: ${course.progress}%; background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));"></div>
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.2rem; font-weight: bold; color: var(--accent-orange);">${course.projects}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">پروژه</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); showStudents(${course.id})" 
+                                style="flex: 1;">لیست دانشجویان</button>
+                        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation(); showProjects(${course.id})" 
+                                style="flex: 1;">پروژه‌ها</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadPendingProjects() {
+            const projects = [
+                {
+                    id: 1,
+                    title: 'توسعه سیستم مدیریت کتابخانه دیجیتال',
+                    student: 'علی احمدی',
+                    course: 'مهندسی نرم‌افزار',
+                    company: 'شرکت نوآوران فناوری',
+                    type: 'paid',
+                    status: 'pending',
+                    submitDate: '2024-12-08',
+                    description: 'طراحی و توسعه یک سیستم جامع برای مدیریت منابع دیجیتال کتابخانه با قابلیت‌های جستجو، دسته‌بندی و گزارش‌گیری.',
+                    skills: ['React', 'Node.js', 'MongoDB', 'Express']
+                },
+                {
+                    id: 2,
+                    title: 'تحلیل داده‌های فروش با یادگیری ماشین',
+                    student: 'زهرا محمدی',
+                    course: 'الگوریتم‌های پیشرفته',
+                    company: 'استارتاپ داده‌پردازان هوشمند',
+                    type: 'academic',
+                    status: 'pending',
+                    submitDate: '2024-12-07',
+                    description: 'تحلیل مجموعه داده‌های فروش یک سال گذشته و پیش‌بینی روند فروش آینده با استفاده از الگوریتم‌های یادگیری ماشین.',
+                    skills: ['Python', 'Pandas', 'Scikit-learn', 'TensorFlow']
+                },
+                {
+                    id: 3,
+                    title: 'طراحی اپلیکیشن مدیریت وظایف تیمی',
+                    student: 'رضا رضایی',
+                    course: 'طراحی کامپایلر',
+                    company: 'گروه نرم‌افزاری پیشرفته',
+                    type: 'resume-only',
+                    status: 'under_review',
+                    submitDate: '2024-12-06',
+                    description: 'توسعه یک اپلیکیشن موبایل برای مدیریت وظایف تیمی با قابلیت assign کردن کارها و پیگیری پیشرفت.',
+                    skills: ['React Native', 'Redux', 'Firebase', 'TypeScript']
+                }
+            ];
+            
+            const container = document.getElementById('pendingProjects');
+            container.innerHTML = projects.map(project => `
+                <div class="project-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0;">${project.title}</h4>
+                            <p style="margin: 0.25rem 0; color: var(--text-light); font-size: 0.9rem;">
+                                دانشجو: ${project.student} - ${project.course}
+                            </p>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                شرکت: ${project.company}
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div class="project-type ${project.type}" style="padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                ${project.type === 'paid' ? 'پولی' : project.type === 'academic' ? 'دانشگاهی' : 'رزومه‌ای'}
+                            </div>
+                            <span class="badge ${project.status === 'pending' ? 'badge-warning' : 'badge-info'}" 
+                                  style="font-size: 0.8rem;">
+                                ${project.status === 'pending' ? 'در انتظار' : 'در حال بررسی'}
+                            </span>
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 1rem; font-size: 0.9rem;">${project.description}</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                        ${project.skills.map(skill => `
+                            <span class="requirement-tag" style="background: rgba(0, 85, 255, 0.1); color: var(--primary-blue); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span style="font-size: 0.9rem; color: var(--text-light);">
+                            تاریخ ارسال: ${project.submitDate}
+                        </span>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary btn-sm" onclick="reviewProject(${project.id})" 
+                                    style="flex: 1;">بررسی پروژه</button>
+                            <button class="btn btn-outline btn-sm" onclick="viewProjectDetails(${project.id})" 
+                                    style="flex: 1;">جزئیات</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadRecentMessages() {
+            const messages = [
+                {
+                    id: 1,
+                    sender: 'علی احمدی',
+                    type: 'student',
+                    subject: 'پروژه مهندسی نرم‌افزار',
+                    message: 'استاد، برای پروژه سؤالی داشتم...',
+                    time: '1 ساعت پیش',
+                    unread: true,
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/media.cnn.com/b20126122cbad7613aa2d08fc8ce12e405847ee5.jpg'
+                },
+                {
+                    id: 2,
+                    sender: 'شرکت نوآوران فناوری',
+                    type: 'company',
+                    subject: 'همکاری در پروژه جدید',
+                    message: 'برای درس شما یک پروژه جالب داریم...',
+                    time: '3 ساعت پیش',
+                    unread: true,
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg'
+                },
+                {
+                    id: 3,
+                    sender: 'زهرا محمدی',
+                    type: 'student',
+                    subject: 'سؤال درباره الگوریتم‌ها',
+                    message: 'در مورد الگوریتم Dijkstra سؤالی داشتم...',
+                    time: '1 روز پیش',
+                    unread: false,
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/media.cnn.com/f0a452035d58e066548da2329cc3bbdfcdb7faf0.jpg'
+                }
+            ];
+            
+            const container = document.getElementById('recentMessages');
+            container.innerHTML = messages.map(msg => `
+                <div class="message-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9; cursor: pointer;" 
+                     onclick="window.location.href='chat.html?id=${msg.id}'">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="position: relative;">
+                            <img src="${msg.avatar}" alt="${msg.sender}" 
+                                 style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                            ${msg.unread ? '<div style="position: absolute; top: -5px; right: -5px; width: 12px; height: 12px; background: #dc3545; border-radius: 50%;"></div>' : ''}
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <h4 style="margin: 0; font-size: 1rem;">${msg.sender}</h4>
+                                <span style="font-size: 0.8rem; color: var(--text-light);">${msg.time}</span>
+                            </div>
+                            <p style="margin: 0; font-size: 0.9rem; color: var(--text-light);">
+                                ${msg.subject}
+                            </p>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--text-dark); 
+                                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                ${msg.message}
+                            </p>
+                        </div>
+                        <div style="text-align: center;">
+                            <span class="badge ${msg.type === 'student' ? 'badge-info' : 'badge-warning'}" 
+                                  style="font-size: 0.7rem;">
+                                ${msg.type === 'student' ? 'دانشجو' : 'شرکت'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function initializeAnalytics() {
+            const chartDom = document.getElementById('courseAnalytics');
+            courseAnalyticsChart = echarts.init(chartDom);
+            
+            const option = {
+                title: {
+                    text: 'عملکرد دروس',
+                    left: 'center',
+                    textStyle: {
+                        fontSize: 16,
+                        fontWeight: 'bold'
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['تعداد دانشجویان', 'تعداد پروژه‌ها', 'میانگین نمره'],
+                    bottom: 0
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['مهندسی نرم‌افزار', 'طراحی کامپایلر', 'الگوریتم‌های پیشرفته']
+                },
+                yAxis: [
+                    {
+                        type: 'value',
+                        name: 'تعداد',
+                        position: 'right'
+                    },
+                    {
+                        type: 'value',
+                        name: 'نمره',
+                        position: 'left',
+                        min: 0,
+                        max: 10
+                    }
+                ],
+                series: [
+                    {
+                        name: 'تعداد دانشجویان',
+                        type: 'bar',
+                        data: [25, 20, 18],
+                        itemStyle: {
+                            color: '#0055FF'
+                        }
+                    },
+                    {
+                        name: 'تعداد پروژه‌ها',
+                        type: 'bar',
+                        data: [8, 5, 3],
+                        itemStyle: {
+                            color: '#FF6B00'
+                        }
+                    },
+                    {
+                        name: 'میانگین نمره',
+                        type: 'line',
+                        yAxisIndex: 1,
+                        data: [7.2, 6.8, 7.5],
+                        itemStyle: {
+                            color: '#28a745'
+                        }
+                    }
+                ]
+            };
+            
+            courseAnalyticsChart.setOption(option);
+            
+            window.addEventListener('resize', function() {
+                courseAnalyticsChart.resize();
+            });
+        }
+        
+        function loadStudentPerformance() {
+            const students = [
+                {
+                    name: 'علی احمدی',
+                    project: 'سیستم مدیریت کتابخانه',
+                    score: 7.5,
+                    status: 'completed',
+                    course: 'مهندسی نرم‌افزار'
+                },
+                {
+                    name: 'زهرا محمدی',
+                    project: 'تحلیل داده‌های فروش',
+                    score: 8.0,
+                    status: 'completed',
+                    course: 'الگوریتم‌های پیشرفته'
+                },
+                {
+                    name: 'رضا رضایی',
+                    project: 'اپلیکیشن مدیریت وظایف',
+                    score: null,
+                    status: 'pending',
+                    course: 'طراحی کامپایلر'
+                }
+            ];
+            
+            const container = document.getElementById('studentPerformance');
+            container.innerHTML = students.map(student => `
+                <div class="student-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <div>
+                            <h4 style="margin: 0;">${student.name}</h4>
+                            <p style="margin: 0; color: var(--text-light); font-size: 0.9rem;">
+                                ${student.project} - ${student.course}
+                            </p>
+                        </div>
+                        <div style="text-align: center;">
+                            ${student.score !== null ? `
+                                <div style="font-size: 1.5rem; font-weight: bold; color: #28a745;">${student.score}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-light);">نمره</div>
+                            ` : `
+                                <span class="badge badge-warning" style="font-size: 0.8rem;">
+                                    در انتظار ارزیابی
+                                </span>
+                            `}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        ${student.status === 'pending' ? `
+                            <button class="btn btn-primary btn-sm" onclick="evaluateStudent('${student.name}')" 
+                                    style="flex: 1;">ارزیابی</button>
+                        ` : `
+                            <button class="btn btn-outline btn-sm" onclick="viewEvaluation('${student.name}')" 
+                                    style="flex: 1;">مشاهده ارزیابی</button>
+                        `}
+                        <button class="btn btn-outline btn-sm" onclick="viewStudentProfile('${student.name}')" 
+                                style="flex: 1;">پروفایل</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function setupEventListeners() {
+            // Professor profile form
+            document.getElementById('professorProfileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfessorProfile();
+            });
+            
+            // Create course form
+            document.getElementById('createCourseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createCourse();
+            });
+            
+            // Project score slider
+            const scoreSlider = document.getElementById('projectScore');
+            if (scoreSlider) {
+                scoreSlider.addEventListener('input', function() {
+                    document.getElementById('scoreValue').textContent = this.value;
+                });
+            }
+        }
+        
+        function loadProfessorCourses() {
+            const container = document.getElementById('professorCourses');
+            container.innerHTML = professorCourses.map(course => `
+                <span class="skill-tag" style="background: var(--accent-orange);">
+                    ${course} <span onclick="removeCourse('${course}')" style="cursor: pointer; margin-right: 0.5rem;">×</span>
+                </span>
+            `).join('');
+        }
+        
+        function addCourse() {
+            const courseInput = document.getElementById('courseInput');
+            const course = courseInput.value.trim();
+            
+            if (course && !professorCourses.includes(course)) {
+                professorCourses.push(course);
+                courseInput.value = '';
+                loadProfessorCourses();
+            }
+        }
+        
+        function removeCourse(course) {
+            professorCourses = professorCourses.filter(c => c !== course);
+            loadProfessorCourses();
+        }
+        
+        function showCreateCourseModal() {
+            document.getElementById('createCourseModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeCreateCourseModal() {
+            document.getElementById('createCourseModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('createCourseForm').reset();
+        }
+        
+        function createCourse() {
+            const courseData = {
+                name: document.getElementById('courseName').value,
+                code: document.getElementById('courseCode').value,
+                units: document.getElementById('courseUnits').value,
+                capacity: document.getElementById('courseCapacity').value,
+                semester: document.getElementById('courseSemester').value,
+                description: document.getElementById('courseDescription').value
+            };
+            
+            showMessage('درس جدید با موفقیت ایجاد شد', 'success');
+            closeCreateCourseModal();
+            
+            setTimeout(() => {
+                loadActiveCourses();
+            }, 1000);
+        }
+        
+        function reviewProject(projectId) {
+            // Find project data
+            const projects = [
+                {
+                    id: 1,
+                    title: 'توسعه سیستم مدیریت کتابخانه دیجیتال',
+                    student: 'علی احمدی',
+                    course: 'مهندسی نرم‌افزار',
+                    company: 'شرکت نوآوران فناوری',
+                    description: 'طراحی و توسعه یک سیستم جامع برای مدیریت منابع دیجیتال کتابخانه با قابلیت‌های جستجو، دسته‌بندی و گزارش‌گیری.',
+                    skills: ['React', 'Node.js', 'MongoDB', 'Express']
+                }
+            ];
+            
+            const project = projects.find(p => p.id === projectId);
+            if (project) {
+                currentReviewProject = project;
+                
+                document.getElementById('projectReviewContent').innerHTML = `
+                    <div style="margin-bottom: 2rem;">
+                        <h3>${project.title}</h3>
+                        <p style="color: var(--text-light); margin: 0.5rem 0;">
+                            دانشجو: ${project.student} - ${project.course}
+                        </p>
+                        <p style="color: var(--text-light); margin: 0.5rem 0;">
+                            شرکت: ${project.company}
+                        </p>
+                        <p style="margin: 1rem 0;">${project.description}</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            ${project.skills.map(skill => `
+                                <span class="requirement-tag" style="background: rgba(0, 85, 255, 0.1); color: var(--primary-blue); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">
+                                    ${skill}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('projectReviewModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeProjectReviewModal() {
+            document.getElementById('projectReviewModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            currentReviewProject = null;
+        }
+        
+        function approveProject() {
+            const score = document.getElementById('projectScore').value;
+            const comments = document.getElementById('reviewComments').value;
+            
+            showMessage(`پروژه با امتیاز ${score} تأیید شد`, 'success');
+            closeProjectReviewModal();
+            
+            setTimeout(() => {
+                loadPendingProjects();
+                loadStudentPerformance();
+            }, 1000);
+        }
+        
+        function rejectProject() {
+            const comments = document.getElementById('reviewComments').value;
+            
+            showMessage('پروژه رد شد و دلایل به دانشجو اعلام شد', 'error');
+            closeProjectReviewModal();
+            
+            setTimeout(() => {
+                loadPendingProjects();
+            }, 1000);
+        }
+        
+        function saveProfessorProfile() {
+            const professorData = {
+                name: document.getElementById('professorNameInput').value,
+                position: document.getElementById('professorPosition').value,
+                courses: professorCourses,
+                bio: document.getElementById('professorBio').value
+            };
+            
+            localStorage.setItem('professorProfile', JSON.stringify(professorData));
+            
+            showMessage('پروفایل استاد با موفقیت ذخیره شد', 'success');
+            
+            document.getElementById('professorName').textContent = professorData.name;
+        }
+        
+        function showCourseDetails(courseId) {
+            showMessage('در حال بارگذاری جزئیات درس...', 'info');
+            setTimeout(() => {
+                window.location.href = `course-detail.html?id=${courseId}`;
+            }, 1000);
+        }
+        
+        function showStudents(courseId) {
+            showMessage('در حال بارگذاری لیست دانشجویان...', 'info');
+            setTimeout(() => {
+                window.location.href = `students.html?course=${courseId}`;
+            }, 1000);
+        }
+        
+        function showProjects(courseId) {
+            showMessage('در حال بارگذاری پروژه‌های درس...', 'info');
+            setTimeout(() => {
+                window.location.href = `course-projects.html?course=${courseId}`;
+            }, 1000);
+        }
+        
+        function showAllCourses() {
+            showMessage('در حال بارگذاری همه دروس...', 'info');
+            setTimeout(() => {
+                window.location.href = 'courses.html';
+            }, 1000);
+        }
+        
+        function showAllProjects() {
+            showMessage('در حال بارگذاری همه پروژه‌ها...', 'info');
+            setTimeout(() => {
+                window.location.href = 'projects.html';
+            }, 1000);
+        }
+        
+        function evaluateStudent(studentName) {
+            showMessage(`در حال باز کردن فرم ارزیابی برای ${studentName}...`, 'info');
+            setTimeout(() => {
+                // Show evaluation form or redirect to evaluation page
+                showMessage('فرم ارزیابی به زودی باز خواهد شد', 'info');
+            }, 1000);
+        }
+        
+        function viewEvaluation(studentName) {
+            showMessage(`در حال بارگذاری ارزیابی ${studentName}...`, 'info');
+            setTimeout(() => {
+                window.location.href = `evaluation.html?student=${encodeURIComponent(studentName)}`;
+            }, 1000);
+        }
+        
+        function viewStudentProfile(studentName) {
+            showMessage(`در حال باز کردن پروفایل ${studentName}...`, 'info');
+            setTimeout(() => {
+                window.location.href = `profile.html?name=${encodeURIComponent(studentName)}`;
+            }, 1000);
+        }
+        
+        function viewProjectDetails(projectId) {
+            showMessage('در حال بارگذاری جزئیات پروژه...', 'info');
+            setTimeout(() => {
+                window.location.href = `project-detail.html?id=${projectId}`;
+            }, 1000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('dashboardMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'dashboardMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

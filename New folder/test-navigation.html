@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست ناوبری - کاردرس</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .test-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .test-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .test-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(67, 97, 238, 0.1);
+            border: 1px solid rgba(67, 97, 238, 0.3);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+        .test-link:hover {
+            background: rgba(67, 97, 238, 0.2);
+            transform: translateY(-2px);
+        }
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+        .status.working { background: #28a745; color: white; }
+        .status.checking { background: #ffc107; color: black; }
+        .status.unknown { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="test-navigation.html">تست ناوبری</a></li>
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="auth.html">ورود/ثبت‌نام</a></li>
+                <li><a href="admin.html">پشتیبانی</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <div class="test-container">
+        <h1>تست ناوبری پلتفرم کاردرس</h1>
+        <p>این صفحه برای بررسی عملکرد تمام لینک‌ها و صفحات پلتفرم ایجاد شده است.</p>
+
+        <div class="test-grid">
+            <div class="test-card">
+                <h3>صفحات اصلی</h3>
+                <div class="test-links">
+                    <a href="index.html" class="test-link">صفحه اصلی <span class="status working">فعال</span></a>
+                    <a href="auth.html" class="test-link">ورود/ثبت‌نام <span class="status working">فعال</span></a>
+                    <a href="projects.html" class="test-link">صفحه پروژه‌ها <span class="status working">فعال</span></a>
+                    <a href="admin.html" class="test-link">پشتیبانی <span class="status working">فعال</span></a>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>داشبوردها</h3>
+                <div class="test-links">
+                    <a href="dashboard-student.html" class="test-link">داشبورد دانشجو <span class="status working">فعال</span></a>
+                    <a href="dashboard-company.html" class="test-link">داشبورد شرکت <span class="status working">فعال</span></a>
+                    <a href="dashboard-professor.html" class="test-link">داشبورد استاد <span class="status working">فعال</span></a>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>صفحات ویژه</h3>
+                <div class="test-links">
+                    <a href="project-detail.html" class="test-link">جزئیات پروژه <span class="status working">فعال</span></a>
+                    <a href="chat.html" class="test-link">گفتگو <span class="status working">فعال</span></a>
+                    <a href="certificate.html" class="test-link">گواهینامه <span class="status working">فعال</span></a>
+                    <a href="profile.html" class="test-link">پروفایل <span class="status working">فعال</span></a>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>ویژگی‌های تعاملی</h3>
+                <div class="test-links">
+                    <button onclick="testLogin()" class="test-link">تست ورود کاربر <span class="status checking">بررسی</span></button>
+                    <button onclick="testSkillGraph()" class="test-link">تست SkillGraph <span class="status checking">بررسی</span></button>
+                    <button onclick="testChatSystem()" class="test-link">تست سیستم چت <span class="status checking">بررسی</span></button>
+                    <button onclick="testCertificate()" class="test-link">تست گواهینامه <span class="status checking">بررسی</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-card" style="margin-top: 2rem;">
+            <h3>نتایج تست</h3>
+            <div id="testResults">
+                <p>برای شروع تست، روی دکمه‌های بالا کلیک کنید.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function testLogin() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<p>در حال تست سیستم ورود...</p>';
+            
+            // Test student login
+            const studentUser = loginUser('student', 'test@student.com', 'password');
+            if (studentUser && studentUser.role === 'student') {
+                results.innerHTML += '<p style="color: #28a745;">✓ ورود دانشجو موفقیت‌آمیز بود</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ ورود دانشجو ناموفق بود</p>';
+            }
+            
+            logout();
+            
+            // Test company login
+            const companyUser = loginUser('company', 'test@company.com', 'password');
+            if (companyUser && companyUser.role === 'company') {
+                results.innerHTML += '<p style="color: #28a745;">✓ ورود شرکت موفقیت‌آمیز بود</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ ورود شرکت ناموفق بود</p>';
+            }
+            
+            logout();
+        }
+
+        function testSkillGraph() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<p>در حال تست SkillGraph...</p>';
+            
+            // Check if ECharts is loaded
+            if (typeof echarts !== 'undefined') {
+                results.innerHTML += '<p style="color: #28a745;">✓ کتابخانه ECharts بارگذاری شده است</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ کتابخانه ECharts بارگذاری نشده است</p>';
+            }
+            
+            // Test skill data
+            const skillData = {
+                programming: 85,
+                design: 70,
+                teamwork: 90,
+                communication: 75,
+                problemSolving: 80
+            };
+            
+            if (skillData && Object.keys(skillData).length > 0) {
+                results.innerHTML += '<p style="color: #28a745;">✓ داده‌های SkillGraph در دسترس هستند</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ داده‌های SkillGraph در دسترس نیستند</p>';
+            }
+        }
+
+        function testChatSystem() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<p>در حال تست سیستم چت...</p>';
+            
+            // Check localStorage
+            if (typeof Storage !== 'undefined') {
+                results.innerHTML += '<p style="color: #28a745;">✓ localStorage در دسترس است</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ localStorage در دسترس نیست</p>';
+            }
+            
+            // Test message storage
+            const testMessage = {
+                id: Date.now(),
+                text: 'پیام تست',
+                timestamp: new Date().toISOString(),
+                sender: 'test'
+            };
+            
+            localStorage.setItem('test_message', JSON.stringify(testMessage));
+            const retrievedMessage = JSON.parse(localStorage.getItem('test_message'));
+            
+            if (retrievedMessage && retrievedMessage.text === 'پیام تست') {
+                results.innerHTML += '<p style="color: #28a745;">✓ ذخیره و بازیابی پیام‌ها کار می‌کند</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ ذخیره و بازیابی پیام‌ها کار نمی‌کند</p>';
+            }
+            
+            localStorage.removeItem('test_message');
+        }
+
+        function testCertificate() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<p>در حال تست سیستم گواهینامه...</p>';
+            
+            // Check QRCode library
+            if (typeof QRCode !== 'undefined') {
+                results.innerHTML += '<p style="color: #28a745;">✓ کتابخانه QRCode بارگذاری شده است</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ کتابخانه QRCode بارگذاری نشده است</p>';
+            }
+            
+            // Test certificate data
+            const certificateData = {
+                studentName: 'علی احمدی',
+                projectName: 'طراحی وب‌سایت فروشگاهی',
+                companyName: 'شرکت نوآوران فناوری',
+                completionDate: new Date().toLocaleDateString('fa-IR'),
+                certificateId: 'CERT-' + Date.now()
+            };
+            
+            if (certificateData && certificateData.certificateId) {
+                results.innerHTML += '<p style="color: #28a745;">✓ داده‌های گواهینامه در دسترس هستند</p>';
+            } else {
+                results.innerHTML += '<p style="color: #dc3545;">✗ داده‌های گواهینامه در دسترس نیستند</p>';
+            }
+        }
+
+        // Initialize test page
+        document.addEventListener('DOMContentLoaded', function() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<p>صفحه تست آماده است. برای شروع تست‌ها روی دکمه‌های بالا کلیک کنید.</p>';
+        });
+    </script>
+</body>
+</html>

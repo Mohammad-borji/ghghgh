@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست رسپانسیو - کاردرس</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-section {
+            padding: 2rem;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .device-info {
+            background: rgba(67, 97, 238, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .test-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .responsive-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        
+        .demo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="responsive-test.html">تست رسپانسیو</a></li>
+                <li><a href="auth.html">ورود/ثبت‌نام</a></li>
+                <li><a href="admin.html">پشتیبانی</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" data-action="toggle-mobile-menu">
+                <span class="sr-only">منوی موبایل</span>
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Device Info -->
+            <div class="test-section">
+                <h2>📱 اطلاعات دستگاه</h2>
+                <div class="device-info" id="deviceInfo">
+                    <p><strong>عرض صفحه:</strong> <span id="screenWidth">-</span>px</p>
+                <p><strong>ارتفاع صفحه:</strong> <span id="screenHeight">-</span>px</p>
+                <p><strong>نوع دستگاه:</strong> <span id="deviceType">-</span></p>
+                <p><strong>منوی موبایل:</strong> <span id="mobileMenuStatus">بسته</span></p>
+                </div>
+            </div>
+
+            <!-- Responsive Grid Demo -->
+            <div class="test-section">
+                <h2>🎯 تست شبکه‌بندی (Grid System)</h2>
+                <div class="test-grid">
+                    <div class="test-item">
+                        <h4>آیتم 1</h4>
+                        <p>این یک آیتم تست است</p>
+                    </div>
+                    <div class="test-item">
+                        <h4>آیتم 2</h4>
+                        <p>این یک آیتم تست است</p>
+                    </div>
+                    <div class="test-item">
+                        <h4>آیتم 3</h4>
+                        <p>این یک آیتم تست است</p>
+                    </div>
+                    <div class="test-item">
+                        <h4>آیتم 4</h4>
+                        <p>این یک آیتم تست است</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button Styles Demo -->
+            <div class="test-section">
+                <h2>🔘 تست دکمه‌ها</h2>
+                <div class="flex flex-wrap gap-md mb-lg">
+                    <button class="btn btn-primary">دکمه اولیه</button>
+                    <button class="btn btn-secondary">دکمه ثانویه</button>
+                    <button class="btn btn-outline">دکمه outline</button>
+                    <button class="btn btn-ghost">دکمه شبح</button>
+                </div>
+                <div class="flex flex-wrap gap-md">
+                    <button class="btn btn-primary btn-lg">دکمه بزرگ</button>
+                    <button class="btn btn-primary btn-sm">دکمه کوچک</button>
+                </div>
+            </div>
+
+            <!-- Card Styles Demo -->
+            <div class="test-section">
+                <h2>🃏 تست کارت‌ها</h2>
+                <div class="grid grid-3 gap-lg">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">کارت ساده</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>این یک کارت ساده با استایل‌های جدید است.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass">
+                        <div class="card-header">
+                            <h4 class="card-title">کارت Glass</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>این یک کارت با افکت Glassmorphism است.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">کارت کامل</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>محتوای کارت</p>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary">عملیات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Elements Demo -->
+            <div class="test-section">
+                <h2>📝 تست فرم‌ها</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="form-label">نام کاربری</label>
+                            <input type="text" class="form-control" placeholder="نام کاربری خود را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ایمیل</label>
+                            <input type="email" class="form-control" placeholder="ایمیل خود را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">پیام</label>
+                            <textarea class="form-control" rows="3" placeholder="پیام خود را بنویسید"></textarea>
+                        </div>
+                        <button class="btn btn-primary">ارسال</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Demo -->
+            <div class="responsive-demo">
+                <h2 class="text-white text-center mb-lg">🎨 دمو رسپانسیو</h2>
+                
+                <div class="demo-card">
+                    <h4 class="text-white mb-md">منوی همبرگری</h4>
+                    <p class="text-white-50 mb-md">در دستگاه‌های موبایل، منوی همبرگری فعال می‌شود. روی دکمه ☰ در گوشه بالا کلیک کنید.</p>
+                    <div class="text-center">
+                        <button class="btn btn-primary" onclick="KarDars.toggleMobileMenu()">
+                            <span>📱</span>
+                            تست منوی موبایل
+                        </button>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h4 class="text-white mb-md">انیمیشن‌ها</h4>
+                    <p class="text-white-50 mb-md">صفحه دارای انیمیشن‌های مختلف برای اسکرول، هاور و کلیک است.</p>
+                    <div class="text-center">
+                        <button class="btn btn-secondary" onclick="showMessage('این یک پیام تست است!', 'success')">
+                            <span>✨</span>
+                            تست پیام
+                        </button>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h4 class="text-white mb-md">Glassmorphism</h4>
+                    <p class="text-white-50 mb-md">استفاده از افکت شیشه‌ای مدرن در طراحی رابط کاربری.</p>
+                    <div class="text-center">
+                        <div class="glass p-md rounded-lg d-inline-block">
+                            <span class="text-white">این یک کارت Glass است</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Elements -->
+            <div class="test-section">
+                <h2>🎮 عناصر تعاملی</h2>
+                <div class="grid grid-2 gap-lg">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h4 class="mb-md">SkillGraph</h4>
+                            <p class="mb-md">نمودار مهارت‌ها با ECharts</p>
+                            <button class="btn btn-primary" onclick="window.location.href='dashboard-student.html'">
+                                مشاهده SkillGraph
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h4 class="mb-md">سیستم چت</h4>
+                            <p class="mb-md">پیام‌رسانی داخلی</p>
+                            <button class="btn btn-secondary" onclick="window.location.href='chat.html'">
+                                تست چت
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Demo -->
+            <div class="test-section">
+                <h2>📊 آمار و ارقام</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="1500">0</span>
+                        <span class="stat-label">دانشجو</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="120">0</span>
+                        <span class="stat-label">شرکت</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="350">0</span>
+                        <span class="stat-label">پروژه</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="95">0</span>
+                        <span class="stat-label">درصد موفقیت</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Update device info
+        function updateDeviceInfo() {
+            document.getElementById('screenWidth').textContent = window.innerWidth;
+            document.getElementById('screenHeight').textContent = window.innerHeight;
+            
+            let deviceType = 'دسکتاپ';
+            if (window.innerWidth <= 768) {
+                deviceType = 'موبایل';
+            } else if (window.innerWidth <= 1024) {
+                deviceType = 'تبلت';
+            }
+            document.getElementById('deviceType').textContent = deviceType;
+        }
+
+        // Update mobile menu status
+        function updateMobileMenuStatus() {
+            const status = mobileMenuOpen ? 'باز' : 'بسته';
+            document.getElementById('mobileMenuStatus').textContent = status;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDeviceInfo();
+            updateMobileMenuStatus();
+            
+            // Update on resize
+            window.addEventListener('resize', updateDeviceInfo);
+            
+            // Add mobile menu observer
+            const observer = new MutationObserver(updateMobileMenuStatus);
+            const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+            if (mobileMenuPanel) {
+                observer.observe(mobileMenuPanel, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        // Override mobile menu functions for testing
+        const originalOpenMobileMenu = window.openMobileMenu;
+        const originalCloseMobileMenu = window.closeMobileMenu;
+
+        window.openMobileMenu = function() {
+            if (originalOpenMobileMenu) originalOpenMobileMenu();
+            mobileMenuOpen = true;
+            updateMobileMenuStatus();
+        };
+
+        window.closeMobileMenu = function() {
+            if (originalCloseMobileMenu) originalCloseMobileMenu();
+            mobileMenuOpen = false;
+            updateMobileMenuStatus();
+        };
+    </script>
+</body>
+</html>

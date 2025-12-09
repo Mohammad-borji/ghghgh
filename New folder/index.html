@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کاردرس - پلتفرم ارتباط دانشگاه و صنعت</title>
+    <meta name="description" content="پلتفرم کاردرس، دانشجویان را به پروژه‌های واقعی شرکت‌ها متصل می‌کند. تجربه عملی به جای تمرین‌های الکی.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">خانه</a></li>
+                <li><a href="auth.html">ورود/ثبت‌نام</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="#features">ویژگی‌ها</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="admin.html">پشتیبانی</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" data-action="toggle-mobile-menu">
+                <span class="sr-only">منوی موبایل</span>
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content animate-fadeInUp">
+            <h1 class="hero-title">
+                <span class="gradient-text">پروژه واقعی</span>
+                <br>
+                به جای تمرین‌های الکی
+            </h1>
+            <p class="hero-subtitle">
+                در کاردرس، دانشجویان با پروژه‌های واقعی شرکت‌ها کار می‌کنند، 
+                تجربه عملی کسب می‌کنند و رزومه حرفه‌ای می‌سازند.
+            </p>
+            <div class="hero-buttons">
+                <a href="auth.html" class="btn btn-primary">شروع کنید</a>
+                <a href="#features" class="btn btn-outline">بیشتر بدانید</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection -->
+    <section class="container mt-5xl mb-5xl">
+        <h2 class="text-center mb-xl">بر اساس نقش خود وارد شوید</h2>
+        <div class="role-cards">
+            <div class="role-card" data-role="student" onclick="selectRole('student')">
+                <span class="role-icon">🎓</span>
+                <h3 class="role-title">دانشجو</h3>
+                <p class="role-description">
+                    پروژه‌های واقعی انجام دهید، تجربه کسب کنید و رزومه بسازید
+                </p>
+                <button class="btn btn-primary mt-lg">
+                    ورود دانشجویان
+                </button>
+            </div>
+            
+            <div class="role-card" data-role="company" onclick="selectRole('company')">
+                <span class="role-icon">🏢</span>
+                <h3 class="role-title">شرکت</h3>
+                <p class="role-description">
+                    پروژه‌های خود را به دانشجویان واگذار کنید و از ایده‌های تازه بهره‌مند شوید
+                </p>
+                <button class="btn btn-secondary mt-lg">
+                    ورود شرکت‌ها
+                </button>
+            </div>
+            
+            <div class="role-card" data-role="professor" onclick="selectRole('professor')">
+                <span class="role-icon">👨‍🏫</span>
+                <h3 class="role-title">استاد</h3>
+                <p class="role-description">
+                    پروژه‌های دانشجویی را مدیریت کنید و با صنعت ارتباط بگیرید
+                </p>
+                <button class="btn btn-outline mt-lg">
+                    ورود اساتید
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container" style="margin: 6rem 0;">
+        <h2 class="text-center mb-5">ویژگی‌های منحصربه‌فرد</h2>
+        <div class="dashboard-grid">
+            <div class="card glass animate-fadeInLeft">
+                <div class="card-header">
+                    <h4 class="card-title">🤖 پیشنهادهای هوشمند</h4>
+                </div>
+                <p>
+                    سیستم AI ما بر اساس رزومه و دروس شما، پروژه‌های مناسب را پیشنهاد می‌دهد.
+                    دیگر نیازی به جستجوی طولانی ندارید.
+                </p>
+            </div>
+            
+            <div class="card glass animate-fadeInUp">
+                <div class="card-header">
+                    <h4 class="card-title">📊 SkillGraph تعاملی</h4>
+                </div>
+                <p>
+                    مهارت‌های خود را در قالب نمودار راداری ببینید و پیشرفت خود را 
+                    در طول زمان دنبال کنید.
+                </p>
+            </div>
+            
+            <div class="card glass animate-fadeInRight">
+                <div class="card-header">
+                    <h4 class="card-title">💬 سیستم چت یکپارچه</h4>
+                </div>
+                <p>
+                    به راحتی با شرکت‌ها و اساتید ارتباط برقرار کنید. تمام مکالمات 
+                    در یک جا ذخیره می‌شوند.
+                </p>
+            </div>
+            
+            <div class="card glass animate-fadeInLeft">
+                <div class="card-header">
+                    <h4 class="card-title">🏆 گواهینامه دیجیتال</h4>
+                </div>
+                <p>
+                    پس از اتمام هر پروژه، گواهینامه دیجیتال با QR کد دریافت کنید 
+                    که قابل اشتراک و تأیید است.
+                </p>
+            </div>
+            
+            <div class="card glass animate-fadeInUp">
+                <div class="card-header">
+                    <h4 class="card-title">📱 رزومه قابل اشتراک</h4>
+                </div>
+                <p>
+                    رزومه حرفه‌ای خود را بسازید و با یک لینک با دیگران به اشتراک بگذارید. 
+                    همیشه به‌روز و قابل دسترس.
+                </p>
+            </div>
+            
+            <div class="card glass animate-fadeInRight">
+                <div class="card-header">
+                    <h4 class="card-title">🔒 امنیت و اعتماد</h4>
+                </div>
+                <p>
+                    تمام پروژه‌ها و شرکت‌ها تأیید شده‌اند. سیستم نظارت بر کیفیت 
+                    اطمینان می‌دهد که تجربه‌ای عالی خواهید داشت.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="container" style="margin: 6rem 0;">
+        <div class="card glass text-center">
+            <h2 class="mb-5">آمار و دستاوردها</h2>
+            <div class="dashboard-grid">
+                <div class="text-center">
+                    <div class="stat-number" data-target="15000">0</div>
+                    <p>دانشجوی فعال</p>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number" data-target="500">0</div>
+                    <p>شرکت همکار</p>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number" data-target="3200">0</div>
+                    <p>پروژه موفق</p>
+                </div>
+                <div class="text-center">
+                    <div class="stat-number" data-target="95">0</div>
+                    <p>درصد رضایت</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container" style="margin: 6rem 0;">
+        <div class="card glass">
+            <h2 class="text-center mb-4">درباره کاردرس</h2>
+            <div class="text-center mb-4">
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    کاردرس پلتفرمی نوآورانه است که با هدف پر کردن شکاف بین آموزش دانشگاهی و نیازهای صنعت ایجاد شده است. 
+                    ما معتقدیم که دانشجویان باید فرصت کار بر روی پروژه‌های واقعی را داشته باشند تا بتوانند مهارت‌های عملی خود را توسعه دهند.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    از سال 1402، بیش از 15,000 دانشجو از دانشگاه‌های معتبر کشور از طریق کاردرس به پروژه‌های واقعی شرکت‌های بزرگ و نوپا دسترسی پیدا کرده‌اند. 
+                    ما به ایجاد یک اکوسیستم پایدار برای توسعه مهارت‌های حرفه‌ای و اشتغال دانشجویان افتخار می‌کنیم.
+                </p>
+            </div>
+            
+            <div class="dashboard-grid mt-5">
+                <div class="text-center">
+                    <h4 class="mb-3">🎯 ماموریت ما</h4>
+                    <p>
+                        ایجاد پلی بین دانشگاه و صنعت برای توسعه مهارت‌های عملی دانشجویان 
+                        و رفع نیازهای فناوری شرکت‌ها
+                    </p>
+                </div>
+                <div class="text-center">
+                    <h4 class="mb-3">👁 چشم‌انداز ما</h4>
+                    <p>
+                        تبدیل شدن به بزرگ‌ترین پلتفرم ارتباط دانشگاه و صنعت در منطقه 
+                        و الگویی برای کشورهای دیگر
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 3rem 0; margin-top: 6rem;">
+        <div class="container text-center">
+            <div class="mb-4">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div class="mb-4">
+                <p style="color: var(--text-light);">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+            <div>
+                <p style="font-size: 0.9rem; color: var(--text-light);">
+                    ساخته‌شده با ❤️ برای جامعه دانشگاهی ایران
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize particles
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffffff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#ffffff',
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+
+        // Animate statistics
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.querySelector('.stat-number')) {
+                        animateStats();
+                    }
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.card, .role-card');
+            animatedElements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(el);
+            });
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            mobileMenuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد دانشجو - کاردرس</title>
+    <meta name="description" content="داشبورد شخصی دانشجو - ویرایش رزومه، بارگذاری سیلابس، دریافت پیشنهادهای پروژه و مشاهده SkillGraph.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>داشبورد دانشجو</h1>
+                <p style="color: var(--text-light);">خوش آمدید، <span id="studentName">علی احمدی</span></p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="window.location.href='projects.html'">
+                    مشاهده پروژه‌ها
+                </button>
+                <button class="btn btn-outline" onclick="window.location.href='profile.html'">
+                    مشاهده رزومه
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Resume Editor -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">ویرایش رزومه</h3>
+                    <p class="card-subtitle">اطلاعات خود را به‌روز رسانی کنید</p>
+                </div>
+                
+                <form id="resumeForm">
+                    <div class="resume-section">
+                        <h4>اطلاعات شخصی</h4>
+                        <div class="resume-field">
+                            <label>نام و نام خانوادگی:</label>
+                            <input type="text" id="studentNameInput" value="علی احمدی" required>
+                        </div>
+                        <div class="resume-field">
+                            <label>ایمیل:</label>
+                            <input type="email" id="studentEmail" value="ali.ahmadi@ut.ac.ir" required>
+                        </div>
+                        <div class="resume-field">
+                            <label>تلفن:</label>
+                            <input type="tel" id="studentPhone" value="0912-345-6789">
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>اطلاعات دانشگاهی</h4>
+                        <div class="resume-field">
+                            <label>دانشگاه:</label>
+                            <input type="text" value="دانشگاه تهران" disabled>
+                        </div>
+                        <div class="resume-field">
+                            <label>رشته تحصیلی:</label>
+                            <input type="text" value="علوم کامپیوتر" disabled>
+                        </div>
+                        <div class="resume-field">
+                            <label>معدل:</label>
+                            <input type="text" value="18.5" disabled>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>درباره من</h4>
+                        <div class="resume-field">
+                            <textarea id="studentBio" rows="4" 
+                                placeholder="توضیحاتی درباره خودتان بنویسید...">دانشجوی سال آخر علاقه‌مند به توسعه نرم‌افزار و یادگیری ماشین. به دنبال فرصت‌هایی برای کار بر روی پروژه‌های واقعی و کسب تجربه عملی.</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-section">
+                        <h4>مهارت‌ها</h4>
+                        <div class="skills-container" id="skillsContainer">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Machine Learning</span>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <input type="text" id="newSkill" placeholder="مهارت جدید را وارد کنید..." 
+                                   style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; width: 200px;">
+                            <button type="button" class="btn btn-outline" onclick="addSkill()" 
+                                    style="margin-right: 0.5rem; padding: 0.5rem 1rem;">افزودن</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">
+                        ذخیره تغییرات
+                    </button>
+                </form>
+            </div>
+
+            <!-- Syllabus Upload -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">بارگذاری سیلابس</h3>
+                    <p class="card-subtitle">فایل PDF سیلابس درس خود را آپلود کنید</p>
+                </div>
+                
+                <div class="file-upload" id="fileUpload" onclick="document.getElementById('syllabusFile').click()">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+                        <h4>فایل PDF را اینجا بکشید یا کلیک کنید</h4>
+                        <p style="color: var(--text-light);">
+                            سیلابس درس را آپلود کنید تا AI پروژه‌های مناسب را پیشنهاد دهد
+                        </p>
+                    </div>
+                </div>
+                
+                <input type="file" id="syllabusFile" accept=".pdf" style="display: none;" onchange="handleFileUpload(event)">
+                
+                <div id="uploadProgress" style="display: none; margin-top: 1rem;">
+                    <div class="progress">
+                        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                    </div>
+                    <p style="text-align: center; margin-top: 0.5rem;" id="progressText">0%</p>
+                </div>
+                
+                <div id="uploadedFiles" style="margin-top: 1rem;">
+                    <h4>فایل‌های آپلود شده:</h4>
+                    <div id="fileList" style="margin-top: 1rem;">
+                        <!-- Uploaded files will be listed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Project Suggestions -->
+            <div class="card glass" id="projectSuggestions" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">🤖 پیشنهادهای AI</h3>
+                    <p class="card-subtitle">پروژه‌های مناسب بر اساس سیلابس شما</p>
+                </div>
+                
+                <div id="suggestedProjects">
+                    <!-- Suggested projects will be loaded here -->
+                </div>
+            </div>
+
+            <!-- SkillGraph -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">📊 SkillGraph</h3>
+                    <p class="card-subtitle">نمودار مهارت‌های شما</p>
+                </div>
+                
+                <div class="skill-graph-container">
+                    <div id="skillChart" style="width: 100%; height: 400px;"></div>
+                </div>
+                
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button class="btn btn-outline" onclick="updateSkillGraph()">
+                        به‌روز رسانی نمودار
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">🕒 فعالیت‌های اخیر</h3>
+                    <p class="card-subtitle">آخرین فعالیت‌های شما در پلتفرم</p>
+                </div>
+                
+                <div class="activity-list">
+                    <div class="activity-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                📝
+                            </div>
+                            <div>
+                                <h4>رزومه به‌روز شد</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">2 ساعت پیش</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: var(--accent-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                📄
+                            </div>
+                            <div>
+                                <h4>سیلابس آپلود شد</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">1 روز پیش</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item" style="padding: 1rem; border-bottom: 1px solid #e1e5e9;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: #28a745; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                🎯
+                            </div>
+                            <div>
+                                <h4>پروژه جدید پیشنهاد شد</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">2 روز پیش</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item" style="padding: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: #6f42c1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                💬
+                            </div>
+                            <div>
+                                <h4>پیام جدید از شرکت</h4>
+                                <p style="color: var(--text-light); font-size: 0.9rem;">3 روز پیش</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card glass">
+                <div class="card-header">
+                    <h3 class="card-title">📈 آمار سریع</h3>
+                    <p class="card-subtitle">عملکرد شما در پلتفرم</p>
+                </div>
+                
+                <div class="dashboard-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="text-center">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-blue);">3</div>
+                        <div style="color: var(--text-light);">پروژه فعال</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--accent-orange);">12</div>
+                        <div style="color: var(--text-light);">پروژه تکمیل‌شده</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2rem; font-weight: bold; color: #28a745;">4.8</div>
+                        <div style="color: var(--text-light);">میانگین امتیاز</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 2rem; font-weight: bold; color: #6f42c1;">25</div>
+                        <div style="color: var(--text-light);">مهارت کسب‌شده</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize skill chart
+        let skillChart;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeSkillGraph();
+            loadStudentData();
+            setupEventListeners();
+        });
+        
+        function initializeSkillGraph() {
+            const chartDom = document.getElementById('skillChart');
+            skillChart = echarts.init(chartDom);
+            
+            const option = {
+                title: {
+                    text: 'مهارت‌های فنی',
+                    left: 'center',
+                    textStyle: {
+                        fontSize: 16,
+                        fontWeight: 'bold'
+                    }
+                },
+                radar: {
+                    indicator: [
+                        { name: 'برنامه‌نویسی', max: 100 },
+                        { name: 'طراحی UI/UX', max: 100 },
+                        { name: 'مدیریت پروژه', max: 100 },
+                        { name: 'ارتباطات', max: 100 },
+                        { name: 'تحلیل داده', max: 100 },
+                        { name: 'توسعه وب', max: 100 },
+                        { name: 'هوش مصنوعی', max: 100 },
+                        { name: 'امنیت سایبری', max: 100 }
+                    ],
+                    radius: '60%',
+                    axisName: {
+                        color: '#666',
+                        fontSize: 12
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: '#e1e5e9'
+                        }
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: '#e1e5e9'
+                        }
+                    }
+                },
+                series: [{
+                    name: 'مهارت‌ها',
+                    type: 'radar',
+                    data: [{
+                        value: [85, 70, 75, 80, 90, 88, 75, 65],
+                        name: 'علی احمدی',
+                        areaStyle: {
+                            color: 'rgba(0, 85, 255, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#0055FF',
+                            width: 2
+                        },
+                        itemStyle: {
+                            color: '#0055FF'
+                        }
+                    }]
+                }]
+            };
+            
+            skillChart.setOption(option);
+            
+            // Make chart responsive
+            window.addEventListener('resize', function() {
+                skillChart.resize();
+            });
+        }
+        
+        function updateSkillGraph() {
+            // Simulate skill update
+            const newData = [85, 70, 75, 80, 90, 88, 75, 65].map(value => 
+                Math.max(20, Math.min(100, value + (Math.random() - 0.5) * 10))
+            );
+            
+            skillChart.setOption({
+                series: [{
+                    data: [{
+                        value: newData,
+                        name: 'علی احمدی',
+                        areaStyle: {
+                            color: 'rgba(0, 85, 255, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#0055FF',
+                            width: 2
+                        },
+                        itemStyle: {
+                            color: '#0055FF'
+                        }
+                    }]
+                }]
+            });
+            
+            showMessage('نمودار مهارت‌ها به‌روز رسانی شد', 'success');
+        }
+        
+        function loadStudentData() {
+            // Load student data from localStorage or API
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            if (currentUser.name) {
+                document.getElementById('studentName').textContent = currentUser.name;
+                document.getElementById('studentNameInput').value = currentUser.name;
+            }
+            if (currentUser.email) {
+                document.getElementById('studentEmail').value = currentUser.email;
+            }
+        }
+        
+        function setupEventListeners() {
+            // Resume form submission
+            document.getElementById('resumeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveResume();
+            });
+            
+            // File upload drag and drop
+            const fileUpload = document.getElementById('fileUpload');
+            
+            fileUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            fileUpload.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            
+            fileUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileUpload({ target: { files: files } });
+                }
+            });
+        }
+        
+        function saveResume() {
+            const formData = {
+                name: document.getElementById('studentNameInput').value,
+                email: document.getElementById('studentEmail').value,
+                phone: document.getElementById('studentPhone').value,
+                bio: document.getElementById('studentBio').value,
+                skills: Array.from(document.querySelectorAll('.skill-tag')).map(tag => tag.textContent)
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('studentResume', JSON.stringify(formData));
+            
+            showMessage('رزومه با موفقیت ذخیره شد', 'success');
+            
+            // Animate save button
+            const saveBtn = document.querySelector('#resumeForm button[type="submit"]');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '✓ ذخیره شد';
+            saveBtn.style.background = '#28a745';
+            
+            setTimeout(() => {
+                saveBtn.textContent = originalText;
+                saveBtn.style.background = '';
+            }, 2000);
+        }
+        
+        function addSkill() {
+            const newSkillInput = document.getElementById('newSkill');
+            const skillText = newSkillInput.value.trim();
+            
+            if (skillText) {
+                const skillsContainer = document.getElementById('skillsContainer');
+                const skillTag = document.createElement('span');
+                skillTag.className = 'skill-tag';
+                skillTag.innerHTML = skillText + ' <span onclick="removeSkill(this)" style="cursor: pointer; margin-right: 0.5rem;">×</span>';
+                skillsContainer.appendChild(skillTag);
+                
+                newSkillInput.value = '';
+                
+                // Auto-save resume
+                setTimeout(saveResume, 500);
+            }
+        }
+        
+        function removeSkill(element) {
+            element.parentElement.remove();
+            setTimeout(saveResume, 500);
+        }
+        
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (file.type !== 'application/pdf') {
+                showMessage('لطفاً فقط فایل PDF آپلود کنید', 'error');
+                return;
+            }
+            
+            // Show progress
+            document.getElementById('uploadProgress').style.display = 'block';
+            
+            // Simulate upload progress
+            let progress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Add file to list
+                    addFileToList(file);
+                    
+                    // Hide progress
+                    setTimeout(() => {
+                        document.getElementById('uploadProgress').style.display = 'none';
+                        progressBar.style.width = '0%';
+                        progressText.textContent = '0%';
+                    }, 1000);
+                    
+                    // Show AI suggestions
+                    setTimeout(() => {
+                        showAISuggestions();
+                    }, 1500);
+                }
+                
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+            }, 200);
+        }
+        
+        function addFileToList(file) {
+            const fileList = document.getElementById('fileList');
+            const fileItem = document.createElement('div');
+            fileItem.style.cssText = `
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 1rem;
+                background: #f8f9fa;
+                border-radius: 10px;
+                margin-bottom: 0.5rem;
+            `;
+            
+            fileItem.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span style="font-size: 1.5rem;">📄</span>
+                    <div>
+                        <div style="font-weight: 600;">${file.name}</div>
+                        <div style="color: var(--text-light); font-size: 0.9rem;">
+                            ${(file.size / 1024 / 1024).toFixed(2)} MB
+                        </div>
+                    </div>
+                </div>
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #dc3545;">
+                    ×
+                </button>
+            `;
+            
+            fileList.appendChild(fileItem);
+        }
+        
+        function showAISuggestions() {
+            const suggestionsContainer = document.getElementById('projectSuggestions');
+            const projectsContainer = document.getElementById('suggestedProjects');
+            
+            // Sample AI suggestions
+            const suggestions = [
+                {
+                    title: 'توسعه سیستم مدیریت آموزش آنلاین',
+                    company: 'شرکت نوآوران فناوری',
+                    match: 95,
+                    type: 'paid',
+                    description: 'این پروژه کاملاً با درس "مهندسی نرم‌افزار" شما مطابقت دارد.',
+                    skills: ['React', 'Node.js', 'MongoDB']
+                },
+                {
+                    title: 'تحلیل داده‌های فروش با یادگیری ماشین',
+                    company: 'استارتاپ داده‌پردازان هوشمند',
+                    match: 88,
+                    type: 'academic',
+                    description: 'بر اساس درس "یادگیری ماشین" شما پیشنهاد شده است.',
+                    skills: ['Python', 'Pandas', 'TensorFlow']
+                },
+                {
+                    title: 'طراحی اپلیکیشن مدیریت وظایف تیمی',
+                    company: 'گروه نرم‌افزاری پیشرفته',
+                    match: 82,
+                    type: 'resume-only',
+                    description: 'فرصت عالی برای تمرین React Native و Firebase.',
+                    skills: ['React Native', 'Firebase', 'TypeScript']
+                }
+            ];
+            
+            projectsContainer.innerHTML = suggestions.map(project => `
+                <div class="project-card card" style="margin-bottom: 1rem; cursor: pointer;" 
+                     onclick="window.location.href='project-detail.html?id=1'">
+                    <div class="project-header" style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                        <div>
+                            <h4>${project.title}</h4>
+                            <p style="color: var(--text-light); margin: 0;">${project.company}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="background: ${project.match > 90 ? '#28a745' : project.match > 80 ? '#ffc107' : '#6f42c1'}; 
+                                        color: white; padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; margin-bottom: 0.5rem;">
+                                ${project.match}% تطابق
+                            </div>
+                            <div class="project-type ${project.type}" style="padding: 0.25rem 0.75rem; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">
+                                ${project.type === 'paid' ? 'پولی' : project.type === 'academic' ? 'دانشگاهی' : 'رزومه‌ای'}
+                            </div>
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 1rem;">${project.description}</p>
+                    <div class="project-requirements" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        ${project.skills.map(skill => `
+                            <span class="requirement-tag" style="background: rgba(0, 85, 255, 0.1); color: var(--primary-blue); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.8rem;">
+                                ${skill}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            
+            suggestionsContainer.style.display = 'block';
+            
+            // Animate appearance
+            anime({
+                targets: suggestionsContainer,
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 600,
+                easing: 'easeOutQuart'
+            });
+            
+            showMessage('پیشنهادهای AI بر اساس سیلابس شما آماده شدند', 'success');
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('dashboardMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'dashboardMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

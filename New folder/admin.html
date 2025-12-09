@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت - کاردرس</title>
+    <meta name="description" content="پنل مدیریت و نظارت بر پلتفرم کاردرس - مدیریت کاربران، نظارت بر چت‌ها و بررسی آمار پلتفرم.">
+    
+    <!-- Fonts -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            margin-top: 80px;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .admin-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .admin-stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .admin-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-stat-label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .admin-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid #e1e5e9;
+        }
+        
+        .admin-section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 0.25rem;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-tab {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .admin-tab:hover:not(.active) {
+            background: rgba(0, 85, 255, 0.1);
+        }
+        
+        .search-bar {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .admin-table tr:hover {
+            background: rgba(0, 85, 255, 0.05);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-suspended {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .action-btn.danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .action-btn.warning {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .chat-monitoring {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .chat-participants {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .participant-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .chat-messages {
+            max-height: 300px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .chat-message.sent {
+            background: var(--primary-blue);
+            color: white;
+            margin-right: auto;
+            max-width: 70%;
+        }
+        
+        .chat-message.received {
+            background: #f8f9fa;
+            color: var(--text-dark);
+            margin-left: auto;
+            max-width: 70%;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+        }
+        
+        .message-actions {
+            position: absolute;
+            left: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .message-action {
+            width: 20px;
+            height: 20px;
+            border: none;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+        
+        .message-action:hover {
+            opacity: 1;
+        }
+        
+        .message-action.flag {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .message-action.delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .chart-container {
+            height: 300px;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+        }
+        
+        .system-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .status-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+        }
+        
+        .status-indicator.online {
+            background: #28a745;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-indicator.warning {
+            background: #ffc107;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-indicator.offline {
+            background: #dc3545;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .moderation-queue {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .moderation-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .moderation-reason {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+        
+        .moderation-content {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .moderation-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+            
+            .admin-header {
+                padding: 1.5rem;
+            }
+            
+            .admin-title {
+                font-size: 2rem;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .message-actions {
+                position: static;
+                flex-direction: row;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">کاردرس</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="dashboard-student.html">داشبورد</a></li>
+                <li><a href="projects.html">پروژه‌ها</a></li>
+                <li><a href="chat.html">پیام‌ها</a></li>
+                <li><a href="profile.html">پروفایل</a></li>
+                <li><a href="#" onclick="logout()">خروج</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h1 class="admin-title">پنل مدیریت کاردرس</h1>
+            <p class="admin-subtitle">نظارت و مدیریت کامل پلتفرم</p>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="admin-stats">
+            <div class="admin-stat-card glass">
+                <span class="admin-stat-icon">👥</span>
+                <div class="admin-stat-number">15,847</div>
+                <div class="admin-stat-label">کاربر فعال</div>
+            </div>
+            <div class="admin-stat-card glass">
+                <span class="admin-stat-icon">🏢</span>
+                <div class="admin-stat-number">523</div>
+                <div class="admin-stat-label">شرکت همکار</div>
+            </div>
+            <div class="admin-stat-card glass">
+                <span class="admin-stat-icon">📊</span>
+                <div class="admin-stat-number">3,291</div>
+                <div class="admin-stat-label">پروژه تکمیل‌شده</div>
+            </div>
+            <div class="admin-stat-card glass">
+                <span class="admin-stat-icon">💬</span>
+                <div class="admin-stat-number">45,678</div>
+                <div class="admin-stat-label">پیام روزانه</div>
+            </div>
+            <div class="admin-stat-card glass">
+                <span class="admin-stat-icon">⚠️</span>
+                <div class="admin-stat-number">12</div>
+                <div class="admin-stat-label">گزارش تخلف</div>
+            </div>
+        </div>
+
+        <!-- Main Admin Sections -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showAdminSection('users')">مدیریت کاربران</button>
+            <button class="admin-tab" onclick="showAdminSection('chat')">نظارت بر چت</button>
+            <button class="admin-tab" onclick="showAdminSection('analytics')">آنالیتیکس</button>
+            <button class="admin-tab" onclick="showAdminSection('system')">وضعیت سیستم</button>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="usersSection" class="admin-section">
+            <h2 class="admin-section-title">
+                <span>👥</span>
+                مدیریت کاربران
+            </h2>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="جستجوی کاربران..." id="userSearch">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>کاربر</th>
+                        <th>نقش</th>
+                        <th>وضعیت</th>
+                        <th>تاریخ عضویت</th>
+                        <th>آخرین فعالیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <!-- Users will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Chat Monitoring Section -->
+        <div id="chatSection" class="admin-section" style="display: none;">
+            <h2 class="admin-section-title">
+                <span>💬</span>
+                نظارت بر چت‌ها
+            </h2>
+            
+            <div class="chat-monitoring">
+                <div class="chat-header">
+                    <div class="chat-participants">
+                        <img src="https://kimi-web-img.moonshot.cn/img/media.cnn.com/b20126122cbad7613aa2d08fc8ce12e405847ee5.jpg" 
+                             alt="علی احمدی" class="participant-avatar">
+                        <span>علی احمدی</span>
+                        <span style="color: var(--text-light);">↔</span>
+                        <img src="https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg" 
+                             alt="شرکت نوآوران فناوری" class="participant-avatar">
+                        <span>شرکت نوآوران فناوری</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="action-btn warning" onclick="flagConversation()">
+                            ⚠️ گزارش
+                        </button>
+                        <button class="action-btn danger" onclick="blockConversation()">
+                            🚫 مسدود
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="monitoredChat">
+                    <!-- Messages will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="moderation-queue">
+                <h3 style="color: #856404; margin-bottom: 1rem;">صف بررسی تخلفات</h3>
+                <div id="moderationQueue">
+                    <!-- Moderation items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analyticsSection" class="admin-section" style="display: none;">
+            <h2 class="admin-section-title">
+                <span>📊</span>
+                آنالیتیکس پلتفرم
+            </h2>
+            
+            <div class="analytics-grid">
+                <div class="chart-container">
+                    <div id="userGrowthChart" style="width: 100%; height: 100%;"></div>
+                </div>
+                <div class="chart-container">
+                    <div id="projectCompletionChart" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+            
+            <div class="chart-container" style="height: 400px; margin-top: 2rem;">
+                <div id="activityChart" style="width: 100%; height: 100%;"></div>
+            </div>
+        </div>
+
+        <!-- System Status Section -->
+        <div id="systemSection" class="admin-section" style="display: none;">
+            <h2 class="admin-section-title">
+                <span>🔧</span>
+                وضعیت سیستم
+            </h2>
+            
+            <div class="system-status">
+                <div class="status-item">
+                    <div class="status-indicator online"></div>
+                    <h4>سرور اصلی</h4>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">آنلاین - 99.9% آپتایم</p>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator online"></div>
+                    <h4>پایگاه داده</h4>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">آنلاین - واکنش سریع</p>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator warning"></div>
+                    <h4>سرور چت</h4>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">بار زیاد - 85% استفاده</p>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator online"></div>
+                    <h4>API خدمات</h4>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">آنلاین - همه سرویس‌ها فعال</p>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 2rem; margin-top: 2rem;">
+                <h3 style="color: var(--primary-blue); margin-bottom: 1.5rem;">عملکرد سیستم</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary-blue);">156ms</div>
+                        <div style="color: var(--text-light);">میانگین زمان پاسخ</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #28a745;">99.8%</div>
+                        <div style="color: var(--text-light);">آپتایم ماهانه</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--accent-orange);">2,456</div>
+                        <div style="color: var(--text-light);">درخواست/دقیقه</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #6f42c1;">45GB</div>
+                        <div style="color: var(--text-light);">حافظه استفاده‌شده</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #f8f9fa; padding: 2rem 0; margin-top: 4rem;">
+        <div class="container text-center">
+            <div class="mb-3">
+                <h3>کاردرس</h3>
+                <p>پلتفرم ارتباط دانشگاه و صنعت</p>
+            </div>
+            <div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">
+                    © 1403 کاردرس - تمام حقوق محفوظ است
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let userGrowthChart, projectCompletionChart, activityChart;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUsersTable();
+            loadMonitoredChat();
+            loadModerationQueue();
+            initializeCharts();
+            setupAdminEventListeners();
+        });
+        
+        function showAdminSection(sectionName) {
+            // Hide all sections
+            const sections = ['usersSection', 'chatSection', 'analyticsSection', 'systemSection'];
+            sections.forEach(section => {
+                document.getElementById(section).style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + 'Section').style.display = 'block';
+            
+            // Update tab states
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Initialize charts if analytics section is selected
+            if (sectionName === 'analytics') {
+                setTimeout(() => {
+                    initializeCharts();
+                }, 100);
+            }
+        }
+        
+        function loadUsersTable() {
+            const users = [
+                {
+                    id: 1,
+                    name: 'علی احمدی',
+                    email: 'ali.ahmadi@ut.ac.ir',
+                    role: 'دانشجو',
+                    status: 'active',
+                    joinDate: '1403/01/15',
+                    lastActivity: '2 ساعت پیش',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/media.cnn.com/b20126122cbad7613aa2d08fc8ce12e405847ee5.jpg'
+                },
+                {
+                    id: 2,
+                    name: 'زهرا محمدی',
+                    email: 'zahra.mohammadi@sharif.edu',
+                    role: 'دانشجو',
+                    status: 'active',
+                    joinDate: '1403/02/01',
+                    lastActivity: '1 روز پیش',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/media.cnn.com/f0a452035d58e066548da2329cc3bbdfcdb7faf0.jpg'
+                },
+                {
+                    id: 6,
+                    name: 'شرکت نوآوران فناوری',
+                    email: 'info@techinnovators.ir',
+                    role: 'شرکت',
+                    status: 'active',
+                    joinDate: '1402/11/10',
+                    lastActivity: '30 دقیقه پیش',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/www.caoi.ir/d17c6b4ffa2c9f447d4aac182428c5a3ee05e3b6.jpg'
+                },
+                {
+                    id: 9,
+                    name: 'دکتر محمدی',
+                    email: 'dr.mohammadi@ut.ac.ir',
+                    role: 'استاد',
+                    status: 'active',
+                    joinDate: '1402/09/20',
+                    lastActivity: '4 ساعت پیش',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/resources.depaul.edu/7821753b1f3f8b40dd900d93cd9dcec7988f08e7.jpg'
+                },
+                {
+                    id: 10,
+                    name: 'دکتر رحیمی',
+                    email: 'dr.rahimi@sharif.edu',
+                    role: 'استاد',
+                    status: 'suspended',
+                    joinDate: '1402/08/15',
+                    lastActivity: '1 هفته پیش',
+                    avatar: 'https://kimi-web-img.moonshot.cn/img/onlinedegrees.sandiego.edu/9af73366116f8a3909a3bfddffc631706563f298.jpg'
+                }
+            ];
+            
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>
+                        <div class="user-info">
+                            <img src="${user.avatar}" alt="${user.name}" class="user-avatar">
+                            <div>
+                                <div class="user-name">${user.name}</div>
+                                <div class="user-role">${user.email}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.role}</td>
+                    <td>
+                        <span class="status-badge ${user.status === 'active' ? 'status-active' : user.status === 'suspended' ? 'status-suspended' : 'status-inactive'}">
+                            ${user.status === 'active' ? 'فعال' : user.status === 'suspended' ? 'تعلیق' : 'غیرفعال'}
+                        </span>
+                    </td>
+                    <td>${user.joinDate}</td>
+                    <td>${user.lastActivity}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn primary" onclick="viewUser(${user.id})">
+                                👁 مشاهده
+                            </button>
+                            <button class="action-btn warning" onclick="suspendUser(${user.id})">
+                                ⏸ تعلیق
+                            </button>
+                            <button class="action-btn danger" onclick="deleteUser(${user.id})">
+                                🗑 حذف
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function loadMonitoredChat() {
+            const messages = [
+                {
+                    id: 1,
+                    sender: 'user',
+                    content: 'سلام، برای پروژه جدیدتون می‌تونم کمک کنم',
+                    time: '10:30',
+                    type: 'sent'
+                },
+                {
+                    id: 2,
+                    sender: 'company',
+                    content: 'سلام، ممنون. رزومه‌تون رو می‌تونید بفرستید؟',
+                    time: '10:32',
+                    type: 'received'
+                },
+                {
+                    id: 3,
+                    sender: 'user',
+                    content: 'حتماً، ارسال می‌کنم',
+                    time: '10:33',
+                    type: 'sent'
+                },
+                {
+                    id: 4,
+                    sender: 'company',
+                    content: 'ممنون، بررسی می‌کنیم و خبر می‌دیم',
+                    time: '10:35',
+                    type: 'received'
+                }
+            ];
+            
+            const chatContainer = document.getElementById('monitoredChat');
+            chatContainer.innerHTML = messages.map(message => `
+                <div class="chat-message ${message.type}">
+                    <div class="message-content">${message.content}</div>
+                    <div class="message-time">${message.time}</div>
+                    <div class="message-actions">
+                        <button class="message-action flag" onclick="flagMessage(${message.id})" title="گزارش">
+                            ⚠️
+                        </button>
+                        <button class="message-action delete" onclick="deleteMessage(${message.id})" title="حذف">
+                            🗑️
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadModerationQueue() {
+            const moderationItems = [
+                {
+                    id: 1,
+                    reason: 'محتوای نامناسب',
+                    content: 'این پیام شامل کلمات نامناسب است و باید بررسی شود.',
+                    user: 'کاربر ناشناس',
+                    time: '30 دقیقه پیش'
+                },
+                {
+                    id: 2,
+                    reason: 'اسپم',
+                    content: 'لطفاً از ارسال پیام‌های تکراری خودداری کنید.',
+                    user: 'کاربر ناشناس',
+                    time: '1 ساعت پیش'
+                },
+                {
+                    id: 3,
+                    reason: 'مشکوک',
+                    content: 'این مکالمه نیاز به بررسی دارد.',
+                    user: 'سیستم نظارتی',
+                    time: '2 ساعت پیش'
+                }
+            ];
+            
+            const queueContainer = document.getElementById('moderationQueue');
+            queueContainer.innerHTML = moderationItems.map(item => `
+                <div class="moderation-item">
+                    <div class="moderation-reason">${item.reason}</div>
+                    <div class="moderation-content">${item.content}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <span style="color: var(--text-light); font-size: 0.9rem;">${item.user}</span>
+                        <span style="color: var(--text-light); font-size: 0.9rem;">${item.time}</span>
+                    </div>
+                    <div class="moderation-actions">
+                        <button class="action-btn primary" onclick="approveContent(${item.id})">
+                            ✅ تأیید
+                        </button>
+                        <button class="action-btn danger" onclick="rejectContent(${item.id})">
+                            ❌ رد
+                        </button>
+                        <button class="action-btn warning" onclick="reviewContent(${item.id})">
+                            🔍 بررسی
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function initializeCharts() {
+            // User Growth Chart
+            const userGrowthChartDom = document.getElementById('userGrowthChart');
+            if (userGrowthChartDom) {
+                userGrowthChart = echarts.init(userGrowthChartDom);
+                
+                const userGrowthOption = {
+                    title: {
+                        text: 'رشد کاربران',
+                        left: 'center'
+                    },
+                    tooltip: {
+                        trigger: 'axis'
+                    },
+                    xAxis: {
+                        type: 'category',
+                        data: ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور']
+                    },
+                    yAxis: {
+                        type: 'value'
+                    },
+                    series: [{
+                        data: [1200, 1800, 2400, 3200, 4100, 5200],
+                        type: 'line',
+                        smooth: true,
+                        itemStyle: {
+                            color: '#0055FF'
+                        },
+                        areaStyle: {
+                            color: 'rgba(0, 85, 255, 0.3)'
+                        }
+                    }]
+                };
+                
+                userGrowthChart.setOption(userGrowthOption);
+            }
+            
+            // Project Completion Chart
+            const projectCompletionChartDom = document.getElementById('projectCompletionChart');
+            if (projectCompletionChartDom) {
+                projectCompletionChart = echarts.init(projectCompletionChartDom);
+                
+                const projectCompletionOption = {
+                    title: {
+                        text: 'پروژه‌های تکمیل‌شده',
+                        left: 'center'
+                    },
+                    tooltip: {
+                        trigger: 'item'
+                    },
+                    series: [{
+                        type: 'pie',
+                        radius: '70%',
+                        data: [
+                            { value: 45, name: 'پولی', itemStyle: { color: '#28a745' } },
+                            { value: 30, name: 'دانشگاهی', itemStyle: { color: '#0055FF' } },
+                            { value: 25, name: 'رزومه‌ای', itemStyle: { color: '#FF6B00' } }
+                        ]
+                    }]
+                };
+                
+                projectCompletionChart.setOption(projectCompletionOption);
+            }
+            
+            // Activity Chart
+            const activityChartDom = document.getElementById('activityChart');
+            if (activityChartDom) {
+                activityChart = echarts.init(activityChartDom);
+                
+                const activityOption = {
+                    title: {
+                        text: 'فعالیت پلتفرم',
+                        left: 'center'
+                    },
+                    tooltip: {
+                        trigger: 'axis'
+                    },
+                    legend: {
+                        data: ['ورود کاربران', 'پیام‌ها', 'پروژه‌های جدید'],
+                        bottom: 0
+                    },
+                    xAxis: {
+                        type: 'category',
+                        data: ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه']
+                    },
+                    yAxis: {
+                        type: 'value'
+                    },
+                    series: [
+                        {
+                            name: 'ورود کاربران',
+                            type: 'bar',
+                            data: [1200, 1350, 1100, 1400, 1600, 900, 700],
+                            itemStyle: { color: '#0055FF' }
+                        },
+                        {
+                            name: 'پیام‌ها',
+                            type: 'line',
+                            data: [4500, 5200, 4100, 5800, 6200, 3200, 2800],
+                            itemStyle: { color: '#FF6B00' }
+                        },
+                        {
+                            name: 'پروژه‌های جدید',
+                            type: 'bar',
+                            data: [45, 52, 38, 61, 58, 32, 28],
+                            itemStyle: { color: '#28a745' }
+                        }
+                    ]
+                };
+                
+                activityChart.setOption(activityOption);
+            }
+            
+            // Make charts responsive
+            window.addEventListener('resize', function() {
+                if (userGrowthChart) userGrowthChart.resize();
+                if (projectCompletionChart) projectCompletionChart.resize();
+                if (activityChart) activityChart.resize();
+            });
+        }
+        
+        function setupAdminEventListeners() {
+            // User search
+            document.getElementById('userSearch').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const rows = document.querySelectorAll('#usersTableBody tr');
+                
+                rows.forEach(row => {
+                    const userName = row.querySelector('.user-name').textContent.toLowerCase();
+                    const userEmail = row.querySelector('.user-role').textContent.toLowerCase();
+                    
+                    if (userName.includes(searchTerm) || userEmail.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // User management functions
+        function viewUser(userId) {
+            showMessage(`در حال باز کردن پروفایل کاربر ${userId}...`, 'info');
+            setTimeout(() => {
+                window.location.href = `profile.html?id=${userId}`;
+            }, 1000);
+        }
+        
+        function suspendUser(userId) {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این کاربر را تعلیق کنید؟')) {
+                showMessage(`کاربر ${userId} تعلیق شد`, 'success');
+                // Update UI
+                setTimeout(() => {
+                    loadUsersTable();
+                }, 1000);
+            }
+        }
+        
+        function deleteUser(userId) {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این کاربر را حذف کنید؟ این عمل غیرقابل بازگشت است.')) {
+                showMessage(`کاربر ${userId} حذف شد`, 'success');
+                // Update UI
+                setTimeout(() => {
+                    loadUsersTable();
+                }, 1000);
+            }
+        }
+        
+        // Chat monitoring functions
+        function flagConversation() {
+            showMessage('مکالمه برای بررسی علامت‌گذاری شد', 'warning');
+        }
+        
+        function blockConversation() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این مکالمه را مسدود کنید؟')) {
+                showMessage('مکالمه مسدود شد', 'success');
+            }
+        }
+        
+        function flagMessage(messageId) {
+            showMessage(`پیام ${messageId} گزارش شد`, 'warning');
+        }
+        
+        function deleteMessage(messageId) {
+            if (confirm('آیا مطمئن هستید که می‌خواهید این پیام را حذف کنید؟')) {
+                showMessage(`پیام ${messageId} حذف شد`, 'success');
+            }
+        }
+        
+        // Moderation functions
+        function approveContent(itemId) {
+            showMessage(`محتوا ${itemId} تأیید شد`, 'success');
+            // Remove from queue
+            setTimeout(() => {
+                loadModerationQueue();
+            }, 1000);
+        }
+        
+        function rejectContent(itemId) {
+            showMessage(`محتوا ${itemId} رد شد`, 'error');
+            // Remove from queue
+            setTimeout(() => {
+                loadModerationQueue();
+            }, 1000);
+        }
+        
+        function reviewContent(itemId) {
+            showMessage(`محتوا ${itemId} برای بررسی ارسال شد`, 'info');
+        }
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        function showMessage(message, type) {
+            let messageEl = document.getElementById('adminMessage');
+            if (!messageEl) {
+                messageEl = document.createElement('div');
+                messageEl.id = 'adminMessage';
+                messageEl.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 50%;
+                    transform: translateX(50%);
+                    padding: 1rem 2rem;
+                    border-radius: 10px;
+                    color: white;
+                    font-weight: 600;
+                    z-index: 10000;
+                    transition: all 0.3s ease;
+                `;
+                document.body.appendChild(messageEl);
+            }
+            
+            messageEl.textContent = message;
+            switch(type) {
+                case 'success':
+                    messageEl.style.background = '#28a745';
+                    break;
+                case 'error':
+                    messageEl.style.background = '#dc3545';
+                    break;
+                case 'warning':
+                    messageEl.style.background = '#ffc107';
+                    messageEl.style.color = '#000';
+                    break;
+                case 'info':
+                    messageEl.style.background = '#007bff';
+                    break;
+            }
+            
+            messageEl.style.opacity = '1';
+            messageEl.style.transform = 'translateX(50%) translateY(0)';
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transform = 'translateX(50%) translateY(-20px)';
+            }, 3000);
+        }
+        
+        // Initialize with default section
+        setTimeout(() => {
+            loadUsersTable();
+        }, 1000);
+    </script>
+</body>
+</html>
